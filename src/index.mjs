@@ -29,7 +29,7 @@ export async function boot({ cfg, db, chain, fetchImpl, startIndexer = true, log
   await dao.syncExcluded();
   const treasury = createTreasury({ db, chain, cfg, dao, fetchImpl });
   let deployInfo = {}; try { deployInfo = await findDeployment(chain, cfg); if (deployInfo.tx) log.log('[token] deployment tx ' + deployInfo.tx + (deployInfo.verified ? ' (verified)' : ' (receipt not confirmed)')); else log.error('[token] No mint found in TOKEN_DEPLOY_BLOCK ' + cfg.deployBlock + ' - check the value.'); } catch (e) { log.error('[token] deployment lookup failed: ' + e.message); }
-  if (startIndexer) indexer.start();
+  if (startIndexer) indexer.start(cfg.indexIntervalMs);
   const server = createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState, deployInfo, log });
   return { server, indexer, dao, treasury, tokenState, deployInfo };
 }
