@@ -22,6 +22,7 @@ export function loadConfig(env = process.env) {
   const cfg = {
     port: Number(env.PORT || 8787),
     host: env.HOST || '0.0.0.0',
+    purchase: (() => { if (!env.PURCHASE_CONFIG) return null; try { const p = JSON.parse(env.PURCHASE_CONFIG); return p && p.address ? p : null; } catch { return null; } })(),
     indexIntervalMs: Math.max(3000, Number(env.INDEX_INTERVAL_MS || 15000)),
     injectApi: String(env.APP_INJECT_API ?? 'true') !== 'false',
     rateLimitGet: Number(env.RATE_LIMIT_GET || 300), rateLimitPost: Number(env.RATE_LIMIT_POST || 30),

@@ -42,7 +42,7 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
       const st = await indexer.state().catch(() => null);
       return { chainId: CHAIN_ID, token: cfg.token, tokenVerified: tokenState.exact, tokenCodeHash: tokenState.hash, indexedBlock: st ? Number(st.last_block) : null, deployBlock: st ? Number(st.deploy_block) : null, deployTx: deployInfo.tx || null, deployVerified: !!deployInfo.verified,
         dao: { admins: cfg.daoAdmins, categories: DAO_CATEGORIES, defaultQuorumBps: cfg.defaultQuorumBps, domainName: 'XIRON DAO', domainVersion: '2' },
-        treasury: { safe: cfg.safe, safeServiceConfigured: !!cfg.safeApiKey, requireDao: cfg.requireDaoForTreasury } };
+        treasury: { safe: cfg.safe, safeServiceConfigured: !!cfg.safeApiKey, requireDao: cfg.requireDaoForTreasury }, purchase: cfg.purchase };
     }
     if (m === 'GET' && (x = p.match(/^\/api\/history\/(0x[0-9a-fA-F]{40})$/))) return history(x[1], q.get('before'));
     if (m === 'GET' && p === '/api/dao/proposals') return { proposals: await dao.list({ state: q.get('state') || 'all', category: q.get('category') || undefined }) };
