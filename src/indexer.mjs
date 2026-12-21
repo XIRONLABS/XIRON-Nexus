@@ -6,7 +6,7 @@ import { TRANSFER_TOPIC } from './chain.mjs';
 import { lower } from './config.mjs';
 
 export function createIndexer({ db, chain, cfg, log = console }) {
-  let lastRecheck = Date.now(), running = false, timer = null, lastError = null, lastRunAt = null, lastHead = null, chunk = cfg.logChunk;
+  let cap = cfg.logChunk, okSteps = 0, lastRecheck = Date.now(), running = false, timer = null, lastError = null, lastRunAt = null, lastHead = null, chunk = cfg.logChunk;
 
   async function state() {
     const r = await db.query('select token, deploy_block::text as deploy_block, last_block::text as last_block, last_block_hash, reorgs, last_reorg_at, updated_at from public.xiron_index_state where id = 1');
@@ -55,7 +55,7 @@ export function createIndexer({ db, chain, cfg, log = console }) {
     const to = Math.min(safeHead, from + chunk - 1);
     let logs;
     try { logs = await chain.logs({ address: cfg.token, topics: [TRANSFER_TOPIC], fromBlock: from, toBlock: to }); }
-    catch (e) { lastError = 'getLogs ' + from + '-' + to + ': ' + String(e.message || e).slice(0, 400); if (chunk > 1) { chunk = Math.max(1, Math.floor(chunk / 4)); return { done: false }; } throw e; }
+    catch (e) { lastError = 'getLogs ' + from + '-' + to + ': ' + String(e.message || e).slice(0, 400); const lim = String(e.message || '').match(/(?:limited to|range[^0-9]{0,20})\s*0?\s*-?\s*(\d{2,6})\s*block/i); cap = Math.max(1, Math.min(cap, lim ? Number(lim[1]) : to - from)); if (chunk > 1) { chunk = Math.max(1, Math.min(cap, Math.floor(chunk / 2))); return { done: false }; } throw e; }
     const blocks = new Map();
     for (const b of [...new Set(logs.map((l) => l.blockNumber)), to]) { const blk = await chain.block(b); if (!blk) throw new Error('block ' + b + ' not available'); blocks.set(b, blk); }
     for (const l of logs) if (lower(l.blockHash) !== lower(blocks.get(l.blockNumber).hash)) return { done: false, reorg: true }; // chain moved under us: retry
@@ -68,7 +68,7 @@ export function createIndexer({ db, chain, cfg, log = console }) {
       for (const [n, b] of blocks) await t.query('insert into public.xiron_index_blocks (number, hash) values ($1,$2) on conflict (number) do update set hash = excluded.hash', [n, lower(b.hash)]);
       await t.query('update public.xiron_index_state set last_block = $1, last_block_hash = $2, updated_at = now() where id = 1', [to, lower(blocks.get(to).hash)]);
     });
-    if (chunk < cfg.logChunk) chunk = Math.min(cfg.logChunk, chunk * 2);
+    if (chunk < cap) chunk = Math.min(cap, chunk * 2); okSteps++; if (okSteps % 500 === 0 && cap < cfg.logChunk) cap = Math.min(cfg.logChunk, cap * 2); // retry a larger range now and then
     return { done: to >= safeHead, last: to, logs: logs.length };
   }
 
@@ -85,12 +85,12 @@ export function createIndexer({ db, chain, cfg, log = console }) {
   function start(intervalMs = 6000) {
     const tick = async () => {
       if (running) return; running = true;
-      try { await catchUp(200); lastError = null; if (Date.now() - lastRecheck > 600000) { lastRecheck = Date.now(); await recheck(); } } catch (e) { lastError = String(e.message || e.shortMessage || e).slice(0, 600); log.error('[indexer]', lastError); }
+      try { await catchUp(2000); lastError = null; if (Date.now() - lastRecheck > 600000) { lastRecheck = Date.now(); await recheck(); } } catch (e) { lastError = String(e.message || e.shortMessage || e).slice(0, 600); log.error('[indexer]', lastError); }
       finally { lastRunAt = new Date().toISOString(); running = false; timer = setTimeout(tick, intervalMs); }
     };
     tick();
   }
-  return { init, step, catchUp, recheck, verifyTip, start, stop: () => clearTimeout(timer), state, status: async () => { const s = await state(); return { lastBlock: s ? Number(s.last_block) : null, deployBlock: s ? Number(s.deploy_block) : null, head: lastHead, lag: s && lastHead ? Math.max(0, lastHead - Number(s.last_block)) : null, reorgs: s ? s.reorgs : 0, lastReorgAt: s && s.last_reorg_at ? new Date(s.last_reorg_at).toISOString() : null, lastRunAt, lastError, chunk }; } };
+  return { init, step, catchUp, recheck, verifyTip, start, stop: () => clearTimeout(timer), state, status: async () => { const s = await state(); return { lastBlock: s ? Number(s.last_block) : null, deployBlock: s ? Number(s.deploy_block) : null, head: lastHead, lag: s && lastHead ? Math.max(0, lastHead - Number(s.last_block)) : null, reorgs: s ? s.reorgs : 0, lastReorgAt: s && s.last_reorg_at ? new Date(s.last_reorg_at).toISOString() : null, lastRunAt, lastError, chunk, cap }; } };
 }
 
 // XIRON balance of an address at the end of a block, from the index.
