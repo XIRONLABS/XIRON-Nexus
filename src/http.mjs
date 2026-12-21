@@ -8,7 +8,7 @@ import { DAO_CATEGORIES } from './eip712.mjs';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
 
-export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState, log = console }) {
+export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState, deployInfo = {}, log = console }) {
   const hits = new Map();
   const limited = (key, max) => { const now = Date.now(); const h = hits.get(key); if (!h || now - h.t > 60000) { hits.set(key, { t: now, n: 1 }); if (hits.size > 20000) hits.clear(); return false; } return ++h.n > max; };
   const cors = (req) => { const o = req.headers.origin; if (!o) return {}; if (cfg.corsOrigins.includes(o)) return { 'Access-Control-Allow-Origin': o, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS' }; return null; };
@@ -37,10 +37,10 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
   async function route(req, res, url) {
     const p = url.pathname, m = req.method, q = url.searchParams;
     let x;
-    if (m === 'GET' && p === '/api/health') return { ok: true };
+    if (m === 'GET' && p === '/api/health') { let idx = null; try { idx = await indexer.status(); } catch (e) { idx = { lastError: 'db: ' + String(e.message).slice(0, 120) }; } return { ok: true, indexer: idx, deployTx: deployInfo.tx || null }; }
     if (m === 'GET' && p === '/api/config') {
       const st = await indexer.state().catch(() => null);
-      return { chainId: CHAIN_ID, token: cfg.token, tokenVerified: tokenState.exact, tokenCodeHash: tokenState.hash, indexedBlock: st ? Number(st.last_block) : null, deployBlock: st ? Number(st.deploy_block) : null,
+      return { chainId: CHAIN_ID, token: cfg.token, tokenVerified: tokenState.exact, tokenCodeHash: tokenState.hash, indexedBlock: st ? Number(st.last_block) : null, deployBlock: st ? Number(st.deploy_block) : null, deployTx: deployInfo.tx || null, deployVerified: !!deployInfo.verified,
         dao: { admins: cfg.daoAdmins, categories: DAO_CATEGORIES, defaultQuorumBps: cfg.defaultQuorumBps, domainName: 'XIRON DAO', domainVersion: '2' },
         treasury: { safe: cfg.safe, safeServiceConfigured: !!cfg.safeApiKey, requireDao: cfg.requireDaoForTreasury } };
     }

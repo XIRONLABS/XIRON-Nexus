@@ -6,17 +6,16 @@ Node.js 22 + PostgreSQL(Supabase)로 동작하며, **개인키를 하나도 보�
 | 기능 | 방식 |
 |---|---|
 | 투표권 | XIRON `Transfer` 이벤트를 배포 블록부터 DB에 색인 → 제안별 기준 블록 시점 잔액 = 투표권 (1 XIRON = 1표). 아카이브 노드 불필요 |
+| 체인 재구성(Reorg) | 색인한 블록 해시를 저장하고 매 주기 마지막 블록 해시를 체인과 비교, 10분마다 최근 3,000블록 재검증. 불일치 시 일치하는 블록까지 되감고 재색인. 기준 블록이 영향받은 제안은 투표 중지 + 결과 '무효' 처리 |
 | 투표 | MetaMask EIP-712 서명(가스비 없음). 서버가 서명 복원 → 지갑당 1회(DB 기본키) → 표는 수정·삭제 불가(DB 트리거) |
 | 이중투표 방지 | 기준 블록 이후 받은 토큰은 투표권 0. 같은 토큰을 다른 지갑으로 옮겨 다시 투표할 수 없음 |
 | 제안 등록 | `DAO_ADMINS` 지갑의 EIP-712 서명만 허용. 본문 해시까지 서명에 포함 → 서명 후 내용 변경 불가 |
+| 투표 제외 지갑 | 제안 등록 순간 제외 목록과 기준 블록 잔액을 제안별로 고정·공개. 이후 목록을 바꿔도 진행 중 투표의 투표권·정족수는 변하지 않음 |
 | 정족수·참여율 | 투표권 총량 = 총발행량 − 제외 지갑(대표·금고) 잔액. 정족수 기본 4% |
 | 금고 | Safe{Wallet} 소유자·기준·nonce를 체인에서 직접 조회, 잔액(XIRON·USDT·BNB·BTCB·ETH), 가격(PancakeSwap v2 + Chainlink BNB/USD) |
-| 금고 거래 | 소유자가 서명한 SafeTx만 Safe Transaction Service로 전달. delegatecall·가스 환급 필드 차단. 집행은 기준 서명 수 충족 후 소유자가 직접 체인에 전송 |
-| DAO ↔ 금고 | 금고 거래에 DAO 제안 ID 연결(선택 또는 `REQUIRE_DAO_FOR_TREASURY=true`로 필수). **DAO 결과만으로 자산은 절대 이동하지 않음** |
-
-## 상태 및 제한
-
-이 저장소는 개발·테스트용 백엔드입니다. 메인넷 연동과 외부 보안감사, 실제 서비스 가용성 검증은 별도로 필요합니다. Render Free는 테스트 전용이며 운영 환경의 지속적 색인에 적합하지 않을 수 있습니다. Safe 관련 변수는 실제 멀티시그가 구성되기 전까지 비워 둡니다. 앱 프론트엔드는 별도 배포합니다.
+| 금고 거래 | 소유자가 서명한 SafeTx만 **Safe Queue Service**(api.safe.global/queue)로 제안·서명 전달. Safe 서비스에서 받은 거래·서명은 서버가 해시 재계산·서명자 복원으로 다시 검증. delegatecall·가스 환급 필드 차단. 집행은 기준 서명 수 충족 후 소유자가 직접 체인에 전송 |
+| DAO ↔ 금고 | 금고 거래에 연결하는 DAO 제안은 **투표 종료 + 정족수 충족 + 가결 + 미취소 + 재구성 없음**일 때만 허용 (`REQUIRE_DAO_FOR_TREASURY=true`면 연결 필수). **DAO 결과만으로 자산은 절대 이동하지 않음** |
+| DB 접속 보안 | Supabase 접속은 TLS 인증서 검증 필수 (`DATABASE_CA_CERT`) |
 
 ## 폴더
 
@@ -26,17 +25,18 @@ supabase/schema.sql   데이터베이스 설정 (Supabase SQL Editor에 붙여�
 scripts/        migrate.mjs (스키마 적용), find-deploy-block.mjs (배포 블록 찾기)
 test/           자동 테스트 (모의 체인·모의 Safe 서비스, 실제 Safe 컨트랙트 로컬 실행, 앱 브라우저 E2E)
 Dockerfile, render.yaml, .env.example
-TEST_RESULTS.txt      로컬 테스트 실행 시 생성
+TEST_RESULTS.txt      마지막 테스트 결과
 ```
 
-## 테스트 배포 순서
+## 배포 순서 (약 30분)
 
 ### 1. Supabase
 1. supabase.com → New project (리전: Seoul `ap-northeast-2` 권장). DB 비밀번호를 안전하게 보관.
 2. 왼쪽 **SQL Editor** → `supabase/schema.sql` 전체를 붙여넣고 **Run**. (여러 번 실행해도 안전)
 3. **Project Settings → Database → Connection string → URI**에서 **Session pooler** 주소를 복사 (Render·Railway 등 IPv4 환경에서는 pooler 사용).
+   같은 화면의 **SSL Configuration → Download certificate**로 받은 인증서 내용 전체를 `DATABASE_CA_CERT`에 넣습니다. 없으면 서버가 DB에 접속하지 않습니다(인증서 검증 필수).
    → 이 값이 `DATABASE_URL` 입니다. **서버 환경변수에만** 넣고, 앱·홈페이지·깃허브에는 절대 넣지 마세요.
-4. 이 서버는 Supabase의 `anon`/`service_role` 키를 쓰지 않습니다. 모든 테이블은 RLS가 켜져 있고 공개 역할에는 테이블 접근 권한이 없습니다. 서버용 DB 접속정보는 비밀값으로 관리해야 합니다.
+4. 이 서버는 Supabase의 `anon`/`service_role` 키를 쓰지 않습니다. 모든 테이블은 RLS가 켜져 있고 공개 API 권한이 없으므로, 브라우저에서 Supabase로 직접 접근할 수 없습니다.
 
 ### 2. 배포 블록 찾기 (1회)
 ```
@@ -68,12 +68,12 @@ ETHERSCAN_API_KEY=... npm run find-deploy-block
 - 서버는 서명을 **검증·전달만** 하며 자산을 움직일 권한이 없습니다. 금고 집행은 Safe 기준(2-of-3) 서명이 모여야만 Safe 컨트랙트가 허용합니다.
 - 비밀값(`DATABASE_URL`, `SAFE_API_KEY`, `ETHERSCAN_API_KEY`)은 서버 환경변수에만 둡니다.
 - 요청 제한: IP당 분당 읽기 300 / 쓰기 30 (`RATE_LIMIT_GET`, `RATE_LIMIT_POST`).
-- 회사·금고 지갑은 `DAO_EXCLUDED_VOTERS`로 투표에서 제외하세요. 특정 지갑에 공급량이 집중된 경우, 제외하지 않으면 그 지갑이 투표 결과를 좌우할 수 있습니다.
+- 회사·금고 지갑은 `DAO_EXCLUDED_VOTERS`로 투표에서 제외하세요. 현재 공급량 대부분이 대표 지갑에 있으므로, 제외하지 않으면 한 지갑이 모든 투표를 결정합니다.
 
 ## API 요약
 | 메서드 | 경로 | 설명 |
 |---|---|---|
-| GET | /api/health · /api/config | 상태, 토큰 검증, 색인 블록, DAO·금고 설정 |
+| GET | /api/health · /api/config | 상태, 색인 진행(lastBlock·head·lag·lastError·reorgs), 토큰 검증, 배포 블록·배포 거래, DAO·금고 설정 |
 | GET | /api/history/:address?before= | 지갑의 XIRON 거래 내역(색인) |
 | GET | /api/dao/proposals?state=all\|open\|past&category= | 제안 목록(집계 포함) |
 | GET | /api/dao/proposals/:id?voter= | 상세 + 내 투표권·내 투표 |
@@ -86,8 +86,8 @@ ETHERSCAN_API_KEY=... npm run find-deploy-block
 
 ## 테스트
 ```
-npm test            # DB·DAO·금고 38개 + 정적 호스팅 4개
+npm test            # DB·DAO·금고·재구성 54개 + 정적 호스팅 4개
 npm run test:safe   # 실제 Safe v1.4.1 컨트랙트를 로컬 EVM에 배포해 2-of-3 집행 검증 (테스트 도구를 임시 설치)
-npm run test:e2e    # 앱 브라우저 E2E 40개 (Python Playwright + Chromium 필요, 앱을 먼저 빌드)
+npm run test:e2e    # 앱 브라우저 E2E 42개 (Python Playwright + Chromium 필요, 앱을 먼저 빌드)
 ```
 모든 테스트는 모의 체인·로컬 EVM에서 실행되며 메인넷·실제 Supabase·실제 Safe에는 접근하지 않습니다.

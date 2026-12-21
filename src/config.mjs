@@ -35,7 +35,8 @@ export function loadConfig(env = process.env) {
     defaultQuorumBps: Number(env.DAO_DEFAULT_QUORUM_BPS || 400),
     safe: env.SAFE_ADDRESS ? getAddress(env.SAFE_ADDRESS) : null,
     safeApiKey: env.SAFE_API_KEY || '',
-    safeService: (env.SAFE_TX_SERVICE || 'https://api.safe.global/tx-service/bnb').replace(/\/$/, ''),
+    safeService: (env.SAFE_TX_SERVICE || 'https://api.safe.global/tx-service/bnb').replace(/\/$/, ''),      // read-only history of executed txs
+    safeQueueService: (env.SAFE_QUEUE_SERVICE || 'https://api.safe.global/queue').replace(/\/$/, ''), // proposals + signatures
     requireDaoForTreasury: env.REQUIRE_DAO_FOR_TREASURY === 'true',
     etherscanKey: env.ETHERSCAN_API_KEY || '',
     corsOrigins: list(env.CORS_ORIGINS),

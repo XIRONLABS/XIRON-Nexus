@@ -82,6 +82,7 @@ with sync_playwright() as p:
     check('Add BTCB to the treasury reserve' in t and 'XIP-001' in t, 'admin proposal signed (EIP-712) and published')
     signed = pg.evaluate('window.__signed'); check(signed[-1]['primaryType'] == 'Proposal' and signed[-1]['domain']['name'] == 'XIRON DAO' and int(str(signed[-1]['domain']['chainId']), 0) == 56, 'MetaMask sees an EIP-712 Proposal on chain 56')
     check('Snapshot block' in t and '#1,385' in t, 'snapshot block = latest indexed block, linked to BscScan')
+    check('EXCLUDED WALLETS · 1' in t, 'excluded wallets fixed and published with the proposal')
     pid = pg.evaluate("window.__xn.S.prop.id")
     # ---- alice votes ----
     as_(K['alice'], 'dao'); pg.wait_for_timeout(1500)
@@ -108,8 +109,10 @@ with sync_playwright() as p:
     check('PROPOSE TRANSFER' in t, 'Safe owner gets the admin treasury page')
     pg.select_option('#tp-asset', 'USDT'); pg.fill('#tp-to', K['carol']); pg.fill('#tp-amt', '100'); pg.fill('#tp-dao', pid); pg.fill('#tp-note', 'XIP-001 first tranche')
     click('Sign and propose'); pg.wait_for_timeout(3000); t = txt()
-    check('1 / 2' in t, 'owner-signed SafeTx relayed; queue shows 1 / 2 signatures')
-    check('Linked DAO decision' in t, 'pending transaction linked to the DAO proposal')
+    check('has not finished' in t and '1 / 2' not in t, 'treasury proposal citing a DAO vote that is still open is refused (DAO_VOTE_NOT_FINISHED)')
+    pg.fill('#tp-dao', ''); click('Sign and propose'); pg.wait_for_timeout(3000); t = txt()
+    check('1 / 2' in t, 'owner-signed SafeTx relayed through the Safe Queue Service; queue shows 1 / 2 signatures')
+    check('No DAO proposal linked' in t, 'pending transaction shows its DAO link status')
     check(pg.evaluate('window.__sent.length') == 0, 'proposing sent no on-chain transaction')
     # ---- owner 1 confirms + executes ----
     as_(K['owner1'], 'admin'); pg.wait_for_timeout(3000)

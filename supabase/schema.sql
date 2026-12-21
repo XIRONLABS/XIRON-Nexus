@@ -37,6 +37,16 @@ returns numeric language sql stable set search_path = '' as $$
        - coalesce((select sum(amount) from public.xiron_transfers where from_addr = p_addr and block_number <= p_block), 0)
 $$;
 
+-- Reorg protection: the hash of the last indexed block and of every block that holds
+-- indexed transfers. The indexer compares them with the chain and rewinds on mismatch.
+alter table public.xiron_index_state add column if not exists last_block_hash text;
+alter table public.xiron_index_state add column if not exists reorgs integer not null default 0;
+alter table public.xiron_index_state add column if not exists last_reorg_at timestamptz;
+create table if not exists public.xiron_index_blocks (
+  number bigint primary key,
+  hash text not null check (hash ~ '^0x[0-9a-f]{64}$')
+);
+
 -- ---------- 2. DAO ----------
 create table if not exists public.dao_excluded_voters (
   address text primary key check (address ~ '^0x[0-9a-f]{40}$'),
@@ -65,6 +75,18 @@ create table if not exists public.dao_proposals (
   check (ends_at - starts_at <= interval '60 days')
 );
 
+-- Wallets excluded from a proposal, frozen with their snapshot balance when the proposal
+-- is created. Later changes to dao_excluded_voters never change an existing proposal.
+create table if not exists public.dao_proposal_exclusions (
+  proposal_id text not null references public.dao_proposals(id) on delete cascade,
+  address text not null check (address ~ '^0x[0-9a-f]{40}$'),
+  reason text not null default '',
+  balance numeric(78,0) not null check (balance >= 0),
+  primary key (proposal_id, address)
+);
+alter table public.dao_proposals add column if not exists exclusions_frozen boolean not null default false;
+alter table public.dao_proposals add column if not exists snapshot_reorged_at timestamptz;
+
 create table if not exists public.dao_votes (
   proposal_id text not null references public.dao_proposals(id) on delete restrict,
   voter text not null check (voter ~ '^0x[0-9a-f]{40}$'),
@@ -83,7 +105,10 @@ begin
   select * into p from public.dao_proposals where id = new.proposal_id;
   if p.cancelled_at is not null then raise exception 'PROPOSAL_CANCELLED'; end if;
   if now() < p.starts_at or now() >= p.ends_at then raise exception 'VOTING_CLOSED'; end if;
-  if exists (select 1 from public.dao_excluded_voters e where e.address = new.voter) then raise exception 'VOTER_EXCLUDED'; end if;
+  if p.snapshot_reorged_at is not null then raise exception 'SNAPSHOT_REORGED'; end if;
+  if p.exclusions_frozen then
+    if exists (select 1 from public.dao_proposal_exclusions e where e.proposal_id = p.id and e.address = new.voter) then raise exception 'VOTER_EXCLUDED'; end if;
+  elsif exists (select 1 from public.dao_excluded_voters e where e.address = new.voter) then raise exception 'VOTER_EXCLUDED'; end if;
   return new;
 end $$;
 drop trigger if exists dao_votes_window on public.dao_votes;
@@ -118,11 +143,14 @@ alter table public.dao_excluded_voters enable row level security;
 alter table public.dao_proposals enable row level security;
 alter table public.dao_votes enable row level security;
 alter table public.treasury_links enable row level security;
+alter table public.xiron_index_blocks enable row level security;
+alter table public.dao_proposal_exclusions enable row level security;
 
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
     revoke all on public.xiron_index_state, public.xiron_transfers, public.dao_excluded_voters,
-      public.dao_proposals, public.dao_votes, public.treasury_links from anon, authenticated;
+      public.dao_proposals, public.dao_votes, public.treasury_links,
+      public.xiron_index_blocks, public.dao_proposal_exclusions from anon, authenticated;
     revoke all on function public.xiron_balance_at(text,bigint), public.dao_tally(text) from anon, authenticated, public;
   end if;
 end $$;

@@ -13,7 +13,7 @@ import { founder, alice, bob, carol, admin, owners, SAFE, rpc } from './mocks.mj
 const PORT = Number(process.env.E2E_PORT || 8799), ORIGIN = 'http://127.0.0.1:' + PORT;
 const appSrc = process.argv[2]; const dir = '/tmp/xiron-e2e-app'; mkdirSync(dir, { recursive: true });
 let html = readFileSync(appSrc, 'utf8');
-html = html.replace(/<script id="xiron-config" type="application\/json">([\s\S]*?)<\/script>/, (m, j) => { const c = JSON.parse(j); c.api = ORIGIN; c.rpcs = [ORIGIN + '/rpc']; return m.replace(j, JSON.stringify(c)); });
+html = html.replace(/<script id="xiron-config" type="application\/json">([\s\S]*?)<\/script>/, (m, j) => { const c = JSON.parse(j); c.api = ORIGIN; c.rpcs = [ORIGIN + '/rpc']; c.deployBlock = 1000; return m.replace(j, JSON.stringify(c)); });
 writeFileSync(dir + '/index.html', html); try { copyFileSync(dirname(appSrc) + '/xiron-token.png', dir + '/xiron-token.png'); } catch { /* logo optional */ }
 const pgl = new PGlite(); await pgl.exec(readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8'));
 const cfg = loadConfig({ TOKEN_DEPLOY_BLOCK: '1000', DAO_ADMINS: admin.address, DAO_EXCLUDED_VOTERS: founder.address, SAFE_ADDRESS: SAFE, SAFE_API_KEY: 'test-key', CORS_ORIGINS: ORIGIN, CONFIRMATIONS: '15', APP_DIR: dir });

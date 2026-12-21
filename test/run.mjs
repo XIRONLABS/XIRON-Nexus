@@ -1,5 +1,5 @@
 // End-to-end tests against a real PostgreSQL engine (PGlite) with the production schema,
-// a mock BNB Smart Chain (JSON-RPC) and a mock Safe Transaction Service.
+// a mock BNB Smart Chain (JSON-RPC) and a mock Safe Queue Service + Transaction Service.
 // No real chain, Supabase project or Safe is touched.
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ import { daoDomain, PROPOSAL_TYPES, BALLOT_TYPES, CANCEL_TYPES, bodyHash, safeDo
 const results = []; const ok = (name) => { results.push(['PASS', name]); console.log('PASS', name); };
 async function expectFail(name, p, code) { try { await p; } catch (e) { assert.equal(e.code || e.error, code, name + ': got ' + (e.code || e.message)); return ok(name + ' → ' + code); } throw new Error(name + ': expected ' + code); }
 
-import { ART, TOKEN, E, founder, alice, bob, carol, admin, stranger, owners, SAFE, HEAD, NOW, T0, ZERO, transfers, bal, rpc, posted, safeFetch, getPending } from './mocks.mjs';
+import { ART, TOKEN, E, founder, alice, bob, carol, admin, stranger, owners, SAFE, HEAD, NOW, T0, ZERO, transfers, bal, rpc, posted, safeFetch, getPending, setFork, txh } from './mocks.mjs';
 
 // ---------- run ----------
 const pgl = new PGlite(); const db = wrapPglite(pgl);
@@ -25,6 +25,7 @@ const chain = createChain({ send: rpc });
 const quiet = { error: () => {}, log: () => {} };
 const app = await boot({ cfg, db, chain, fetchImpl: safeFetch, startIndexer: false, log: quiet });
 assert.equal(app.tokenState.exact, true); ok('live token code is compared with the reviewed build (match)');
+assert.equal(app.deployInfo.tx, txh(0)); assert.equal(app.deployInfo.verified, true); ok('deployment tx found from the mint in TOKEN_DEPLOY_BLOCK and confirmed by its receipt (contractAddress = token)');
 await app.indexer.catchUp(); const st = await app.indexer.state();
 assert.equal(Number(st.last_block), HEAD - 15); ok('indexer catches up to head minus 15 confirmations');
 assert.equal((await pgl.query('select count(*)::int as n from public.xiron_transfers')).rows[0].n, 4); ok('indexer stored all 4 Transfer events');
@@ -42,6 +43,9 @@ async function propose(signer, over = {}, bodies = {}) {
 }
 const p1 = await propose(admin);
 assert.equal(p1.status, 'open'); assert.equal(p1.eligibleRaw, (TOTAL_SUPPLY - bal(founder.address, 1250)).toString()); ok('admin-signed proposal created; eligible supply excludes the founder wallet');
+assert.equal(p1.excluded.length, 1); assert.equal(p1.excluded[0].address, getAddress(founder.address)); assert.equal(p1.excluded[0].balanceRaw, bal(founder.address, 1250).toString()); ok('excluded wallets published per proposal with their snapshot balance');
+await pgl.query("insert into public.dao_excluded_voters (address, reason) values ($1, 'added later')", [bob.address.toLowerCase()]);
+assert.equal((await app.dao.get(p1.id)).eligibleRaw, p1.eligibleRaw); assert.equal((await app.dao.get(p1.id)).excluded.length, 1); ok('changing the global exclusion list during a vote does not change that proposal (eligible supply and list frozen)');
 await expectFail('proposal signed by a non-admin', propose(stranger), 'NOT_ADMIN');
 await expectFail('proposal body changed after signing', propose(admin, {}, { forceEn: 'tampered' }), 'BODY_MISMATCH');
 await expectFail('snapshot block not yet indexed', propose(admin, { snapshotBlock: HEAD }), 'SNAPSHOT_NOT_INDEXED');
@@ -59,12 +63,16 @@ assert.equal(r1.tally[0].weightRaw, E(1_000_000).toString()); assert.equal(r1.ta
 assert.equal(r1.myVote.choice, 'for'); ok('live tally: for 1,000,000 · against 500,000 · participation 100% · quorum met');
 await expectFail('vote rows cannot be edited', pgl.query("update public.dao_votes set choice = 1 where voter = $1", [alice.address.toLowerCase()]).catch((e) => { throw Object.assign(e, { code: /VOTE_IMMUTABLE/.test(e.message) ? 'VOTE_IMMUTABLE' : e.code }); }), 'VOTE_IMMUTABLE');
 // short proposal that closes
-const p2 = await propose(admin, { startsAt: NOW - 5, endsAt: Math.floor(Date.now() / 1000) + 2, category: 'real_estate', titleEn: 'Office purchase review', titleKo: '오피스 매입 검토' });
-await app.dao.vote(await ballot(bob, 'for', p2.id));
-await new Promise((r) => setTimeout(r, 2600));
+const p2 = await propose(admin, { startsAt: NOW - 5, endsAt: Math.floor(Date.now() / 1000) + 3, category: 'real_estate', titleEn: 'Office purchase review', titleKo: '오피스 매입 검토' });
+assert.equal(p2.excluded.length, 2); await expectFail('wallet excluded for proposals created after it was added', ballot(bob, 'for', p2.id).then((b) => app.dao.vote(b)), 'VOTER_EXCLUDED');
+await app.dao.vote(await ballot(alice, 'for', p2.id));
+const p3 = await propose(admin, { startsAt: NOW - 5, endsAt: Math.floor(Date.now() / 1000) + 3, category: 'digital_assets', titleEn: 'Sell ETH reserve', titleKo: 'ETH 준비금 매각' });
+await app.dao.vote(await ballot(alice, 'against', p3.id));
+await new Promise((r) => setTimeout(r, 3600));
 const r2 = await app.dao.get(p2.id);
 assert.equal(r2.status, 'closed'); assert.equal(r2.outcome, 'passed'); ok('closed proposal reports outcome (passed) and stays readable');
-await expectFail('vote after the end time', ballot(alice, 'for', p2.id).then((b) => app.dao.vote(b)), 'VOTING_CLOSED');
+await expectFail('vote after the end time', ballot(carol, 'for', p2.id).then((b) => app.dao.vote(b)), 'VOTING_CLOSED');
+assert.equal((await app.dao.get(p3.id)).outcome, 'rejected');
 const past = await app.dao.list({ state: 'past' }); assert.ok(past.some((x) => x.id === p2.id)); ok('closed proposals listed as past');
 const cancelSig = await admin.signTypedData(domain, CANCEL_TYPES, { proposalId: p1.id, reason: 'test' });
 const c1 = await app.dao.cancel(p1.id, { reason: 'test', signature: cancelSig }); assert.equal(c1.status, 'cancelled'); ok('admin can cancel a proposal (signed)');
@@ -83,13 +91,27 @@ await expectFail('treasury proposal from a non-owner', stranger.signTypedData(sa
 const tx2 = { ...tx, operation: 1 };
 await expectFail('delegatecall blocked', owners[0].signTypedData(safeDomain(SAFE), SAFE_TX_TYPES, tx2).then((s) => app.treasury.propose({ tx: tx2, safeTxHash: safeTxHash(SAFE, tx2), signature: s })), 'DELEGATECALL_BLOCKED');
 await expectFail('hash that does not match the transaction', app.treasury.propose({ tx, safeTxHash: '0x' + '1'.repeat(64), signature: sig1 }), 'HASH_MISMATCH');
+await expectFail('treasury tx citing a rejected DAO vote', app.treasury.propose({ tx, safeTxHash: h, signature: sig1, daoProposalId: p3.id }), 'DAO_NOT_PASSED');
+await expectFail('treasury tx citing a cancelled DAO proposal', app.treasury.propose({ tx, safeTxHash: h, signature: sig1, daoProposalId: p1.id }), 'DAO_NOT_PASSED');
+const p4 = await propose(admin, { titleEn: 'Still voting', titleKo: '투표 중' });
+await expectFail('treasury tx citing a vote that is still open', app.treasury.propose({ tx, safeTxHash: h, signature: sig1, daoProposalId: p4.id }), 'DAO_VOTE_NOT_FINISHED');
+await expectFail('treasury tx citing an unknown proposal', app.treasury.propose({ tx, safeTxHash: h, signature: sig1, daoProposalId: '0x' + '4'.repeat(64) }), 'PROPOSAL_NOT_FOUND');
 const pr = await app.treasury.propose({ tx, safeTxHash: h, signature: sig1, daoProposalId: p2.id, note: 'per DAO #' + p2.number });
-assert.equal(pr.safeTxHash, h); assert.equal(posted[0].body.contractTransactionHash, h); ok('owner-signed Safe transaction relayed to the Safe service, linked to the DAO decision');
-const q1 = await app.treasury.queue(); assert.equal(q1.items[0].confirmations.length, 1); assert.equal(q1.items[0].daoProposalId, p2.id); assert.equal(q1.items[0].summary.kind, 'erc20'); ok('pending queue shows 1/2 confirmations and the linked DAO proposal');
+const qpost = posted.find((x) => x.path === '/queue/api/v1/multisig-transactions');
+assert.equal(pr.safeTxHash, h); assert.equal(qpost.body.chainId, 56); assert.deepEqual(qpost.body.signatures, [sig1]); assert.ok(posted.every((x) => x.path.startsWith('/queue/')));
+ok('owner-signed Safe transaction proposed through the Safe Queue Service (chainId 56, signatures[]), only after the DAO vote passed');
+const q1 = await app.treasury.queue(); assert.equal(q1.items[0].confirmations.length, 1); assert.equal(q1.items[0].confirmations[0].owner, getAddress(owners[0].address)); assert.equal(q1.items[0].daoProposalId, p2.id); assert.equal(q1.items[0].daoDecision.passed, true); assert.equal(q1.items[0].summary.kind, 'erc20'); assert.equal(q1.items[0].summary.to, getAddress(carol.address));
+ok('pending queue (Queue Service) shows 1/2 confirmations, signer recovered locally, linked DAO decision marked passed');
+const pend = getPending();
+pend[0].confirmations.push({ owner: stranger.address, signature: await stranger.signTypedData(safeDomain(SAFE), SAFE_TX_TYPES, tx), created: 'x' });
+const forged = { ...pend[0], value: '1', confirmations: [...pend[0].confirmations] }; pend.push(forged);
+const qv = await app.treasury.queue(); assert.equal(qv.items.length, 1); assert.equal(qv.items[0].confirmations.length, 1);
+ok('queue re-verifies Safe service data: signatures from non-owners and transactions whose fields do not match their hash are dropped');
+pend.pop(); pend[0].confirmations.pop();
 const sig2 = await owners[1].signTypedData(safeDomain(SAFE), SAFE_TX_TYPES, tx);
 await expectFail('confirmation from a non-owner', stranger.signTypedData(safeDomain(SAFE), SAFE_TX_TYPES, tx).then((s) => app.treasury.confirm({ safeTxHash: h, signature: s })), 'NOT_SAFE_OWNER');
 await app.treasury.confirm({ safeTxHash: h, signature: sig2 });
-const q2 = await app.treasury.queue(); assert.equal(q2.items[0].confirmations.length, 2); ok('second owner confirmation recorded (2/2, ready for an owner to execute on-chain)');
+const q2 = await app.treasury.queue(); assert.equal(q2.items[0].confirmations.length, 2); assert.ok(posted.some((x) => x.path === '/queue/api/v1/multisig-transactions/' + h + '/signatures')); ok('second owner signature added via the Queue Service (2/2, ready for an owner to execute on-chain)');
 const hist = await app.treasury.history(); assert.equal(hist.transfers[0].symbol, 'USDT'); ok('treasury history read from the Safe service');
 
 // --- HTTP layer ---
@@ -98,10 +120,29 @@ let res = await fetch(base + '/api/config'); let j = await res.json(); assert.eq
 res = await fetch(base + '/api/config', { headers: { Origin: 'https://evil.example' } }); assert.equal(res.status, 403); ok('requests from origins not in CORS_ORIGINS are refused');
 res = await fetch(base + '/api/config', { headers: { Origin: 'https://www.xiron.io' } }); assert.equal(res.headers.get('access-control-allow-origin'), 'https://www.xiron.io'); ok('allowed origin gets CORS headers');
 res = await fetch(base + '/api/history/' + alice.address); j = await res.json(); assert.equal(j.rows.length, 2); assert.equal(j.rows[0].direction, 'out'); ok('GET /api/history/:address from the index');
-res = await fetch(base + '/api/dao/proposals'); j = await res.json(); assert.equal(j.proposals.length, 2); ok('GET /api/dao/proposals');
+res = await fetch(base + '/api/dao/proposals'); j = await res.json(); assert.equal(j.proposals.length, 4); ok('GET /api/dao/proposals');
+res = await fetch(base + '/api/health'); j = await res.json(); assert.equal(j.indexer.lastBlock, HEAD - 15); assert.equal(j.deployTx, txh(0)); ok('GET /api/health reports indexer progress, lag and the deployment tx');
 const b3 = await ballot(alice, 'for', p2.id);
 res = await fetch(base + '/api/dao/votes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b3) }); j = await res.json(); assert.equal(j.error, 'VOTING_CLOSED'); ok('POST /api/dao/votes returns error codes, not example data');
 res = await fetch(base + '/api/treasury'); j = await res.json(); assert.equal(j.threshold, 2); ok('GET /api/treasury');
+
+// --- Chain reorganisation ---
+// Blocks from 1250 on are replaced by another branch in which the 1300 transfer went to `stranger` instead of carol.
+transfers[3] = [1300, alice.address, stranger.address, E(400_000)]; setFork(1250, 'branch-b'); await new Promise((r) => setTimeout(r, 400));
+let rr = await app.indexer.step(); assert.equal(rr.reorg, true);
+let s2 = await app.indexer.state(); assert.equal(Number(s2.last_block), 1200); assert.equal(s2.reorgs, 1);
+ok('reorg detected: last indexed block hash no longer on chain → index rewound to the last matching block (1200)');
+await app.indexer.catchUp();
+assert.equal(await balanceAt(db, carol.address, 1350), 0n); assert.equal(await balanceAt(db, stranger.address, 1350), E(400_000)); assert.equal((await pgl.query('select count(*)::int as n from public.xiron_transfers')).rows[0].n, 4);
+ok('transfers re-indexed from the new branch (history and balances follow the canonical chain)');
+const r4 = await app.dao.get(p4.id); assert.equal(r4.snapshotReorged, true);
+await expectFail('vote on a proposal whose snapshot block was reorganised', ballot(alice, 'for', p4.id).then((b) => app.dao.vote(b)), 'SNAPSHOT_REORGED');
+assert.equal((await app.dao.get(p2.id)).outcome, 'invalid'); assert.equal((await app.dao.decision(p2.id)).passed, false);
+await expectFail('treasury tx citing a vote invalidated by a reorg', app.treasury.propose({ tx: { ...tx, nonce: 8 }, safeTxHash: safeTxHash(SAFE, { ...tx, nonce: 8 }), signature: await owners[0].signTypedData(safeDomain(SAFE), SAFE_TX_TYPES, { ...tx, nonce: 8 }), daoProposalId: p2.id }), 'DAO_NOT_PASSED');
+ok('proposals with a snapshot after the fork are flagged: voting stops, result marked invalid, cannot authorise treasury transactions');
+setFork(1390, 'branch-c'); await new Promise((r) => setTimeout(r, 400)); const rc = await app.indexer.recheck(); assert.equal(rc.ok, true);
+setFork(1260, 'branch-d'); await new Promise((r) => setTimeout(r, 400)); const rc2 = await app.indexer.recheck(); assert.equal(rc2.ok, false); await app.indexer.catchUp(); assert.equal(await balanceAt(db, stranger.address, 1350), E(400_000));
+ok('periodic deep re-check of stored block hashes finds an older reorg and re-indexes');
 app.server.close(); app.indexer.stop(); await db.close();
 console.log(`\n${results.length} checks passed`);
-import('node:fs').then((fs) => fs.writeFileSync(new URL('../TEST_RESULTS.txt', import.meta.url), `XIRON server tests — ${new Date().toISOString()}\nEngine: PostgreSQL (PGlite) with supabase/schema.sql · mock BNB Smart Chain JSON-RPC · mock Safe Transaction Service\nThese are simulated-environment results. No real chain, Supabase project or Safe was used.\n\n` + results.map((r) => r.join('  ')).join('\n') + `\n\n${results.length} checks passed\n`));
+import('node:fs').then((fs) => fs.writeFileSync(new URL('../TEST_RESULTS.txt', import.meta.url), `XIRON server tests — ${new Date().toISOString()}\nEngine: PostgreSQL (PGlite) with supabase/schema.sql · mock BNB Smart Chain JSON-RPC · mock Safe Queue Service + Transaction Service\nThese are simulated-environment results. No real chain, Supabase project or Safe was used.\n\n` + results.map((r) => r.join('  ')).join('\n') + `\n\n${results.length} checks passed\n`));

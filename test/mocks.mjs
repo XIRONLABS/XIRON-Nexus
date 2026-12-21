@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Wallet, AbiCoder, getAddress, keccak256, toUtf8Bytes, zeroPadValue, toBeHex, id as ethId, ZeroAddress } from 'ethers';
 import { TRANSFER_TOPIC } from '../src/chain.mjs';
+import { safeTxHash as computeSafeTxHash } from '../src/eip712.mjs';
 import { TOTAL_SUPPLY, ASSETS, PANCAKE_V2_FACTORY, CHAINLINK_BNB_USD } from '../src/config.mjs';
 const ART = JSON.parse(readFileSync(new URL('../src/xiron-mainnet.json', import.meta.url)));
 const TOKEN = '0x50a01ae1a135857af0a2565e4b63e8474aba44d8';
@@ -13,6 +14,12 @@ const SAFE = getAddress('0x' + 'a5'.repeat(20));
 const HEAD = 1400, NOW = Math.floor(Date.now() / 1000), T0 = NOW - HEAD - 60; // block n mined at T0+n
 const ZERO = ZeroAddress;
 const transfers = [[1000, ZERO, founder.address, TOTAL_SUPPLY], [1100, founder.address, alice.address, E(1_000_000)], [1200, founder.address, bob.address, E(500_000)], [1300, alice.address, carol.address, E(400_000)]];
+// Reorg simulation: blocks >= fork.from get a different hash (another branch).
+const forks = [];
+const setFork = (from, salt) => { forks.push([from, salt]); };
+const salt = (n) => forks.filter(([f]) => n >= f).map(([, x]) => ':' + x).join('');
+const bh = (n) => keccak256(toUtf8Bytes('block' + n + salt(n)));
+const txh = (i) => keccak256(toUtf8Bytes('tx' + i + salt(transfers[i][0])));
 const bal = (a, blk = 1e12) => transfers.reduce((s, [b, f, t, v]) => (b <= blk ? s + (t.toLowerCase() === a.toLowerCase() ? v : 0n) - (f.toLowerCase() === a.toLowerCase() ? v : 0n) : s), 0n);
 
 const coder = AbiCoder.defaultAbiCoder();
@@ -28,12 +35,13 @@ function rpc(q) {
     case 'eth_gasPrice': return r(toBeHex(1000000000));
     case 'eth_getCode': { const a = P[0].toLowerCase(); return r(a === TOKEN ? ART.runtime : a === SAFE.toLowerCase() ? '0x6080604052' : '0x'); }
     case 'eth_getBalance': return r(P[0].toLowerCase() === SAFE.toLowerCase() ? toBeHex(E(12)) : toBeHex(E(5) / 100n));
-    case 'eth_getBlockByNumber': { const n = P[0] === 'latest' || P[0] === 'pending' ? HEAD : Number(P[0]); return r({ number: toBeHex(n), hash: keccak256(toUtf8Bytes('block' + n)), parentHash: keccak256(toUtf8Bytes('block' + (n - 1))), timestamp: toBeHex(T0 + n), transactions: [], gasLimit: '0x1', gasUsed: '0x0', miner: ZERO, extraData: '0x', difficulty: '0x2', nonce: '0x0000000000000000', baseFeePerGas: '0x0' }); }
+    case 'eth_getBlockByNumber': { const n = P[0] === 'latest' || P[0] === 'pending' ? HEAD : Number(P[0]); return r({ number: toBeHex(n), hash: bh(n), parentHash: bh(n - 1), timestamp: toBeHex(T0 + n), transactions: [], gasLimit: '0x1', gasUsed: '0x0', miner: ZERO, extraData: '0x', difficulty: '0x2', nonce: '0x0000000000000000', baseFeePerGas: '0x0' }); }
     case 'eth_getLogs': {
-      const f = P[0], from = Number(f.fromBlock), to = Number(f.toBlock);
+      const f = P[0], from = Number(f.fromBlock), to = Number(f.toBlock); const fromTopic = f.topics && f.topics[1] ? String(f.topics[1]).toLowerCase() : null;
       if (to - from + 1 > 5000) return { jsonrpc: '2.0', id: q.id, error: { code: -32005, message: 'range too large' } };
-      return r(transfers.map(([b, fa, ta, v], i) => ({ address: TOKEN, topics: [TRANSFER_TOPIC, zeroPadValue(fa, 32), zeroPadValue(ta, 32)], data: toBeHex(v, 32), blockNumber: toBeHex(b), transactionHash: keccak256(toUtf8Bytes('tx' + i)), transactionIndex: '0x0', blockHash: keccak256(toUtf8Bytes('block' + b)), logIndex: '0x0', removed: false })).filter((l) => Number(l.blockNumber) >= from && Number(l.blockNumber) <= to));
+      return r(transfers.map(([b, fa, ta, v], i) => ({ address: TOKEN, topics: [TRANSFER_TOPIC, zeroPadValue(fa, 32), zeroPadValue(ta, 32)], data: toBeHex(v, 32), blockNumber: toBeHex(b), transactionHash: txh(i), transactionIndex: '0x0', blockHash: bh(b), logIndex: '0x0', removed: false })).filter((l) => (!fromTopic || l.topics[1].toLowerCase() === fromTopic) && Number(l.blockNumber) >= from && Number(l.blockNumber) <= to));
     }
+    case 'eth_getTransactionReceipt': { const i = transfers.findIndex((_, k) => txh(k) === P[0]); if (i < 0) return r(null); const b = transfers[i][0]; return r({ transactionHash: P[0], blockNumber: toBeHex(b), blockHash: bh(b), transactionIndex: '0x0', from: founder.address, to: i === 0 ? null : TOKEN, contractAddress: i === 0 ? getAddress(TOKEN) : null, status: '0x1', gasUsed: '0x1', cumulativeGasUsed: '0x1', effectiveGasPrice: '0x1', logs: [], logsBloom: '0x' + '00'.repeat(256), type: '0x0' }); }
     case 'eth_call': {
       const to = P[0].to.toLowerCase(), d = P[0].data || P[0].input, sel = d.slice(0, 10);
       const enc = (types, vals) => r(coder.encode(types, vals));
@@ -49,25 +57,35 @@ function rpc(q) {
   return { jsonrpc: '2.0', id: q.id, error: { code: -32601, message: 'no ' + q.method } };
 }
 
-// Mock Safe Transaction Service
+// Mock Safe services: Queue Service (proposals, signatures, pending queue) and
+// Transaction Service (executed history, transfers).
 const posted = []; let pending = [];
 async function safeFetch(url, opts = {}) {
   assert.ok(String(opts.headers.Authorization).startsWith('Bearer '), 'Safe API key header');
   const u = new URL(url), path = u.pathname;
   const reply = (status, obj) => ({ ok: status < 300, status, text: async () => JSON.stringify(obj) });
-  if (opts.method === 'POST') {
-    posted.push({ path, body: JSON.parse(opts.body) });
-    const b = JSON.parse(opts.body);
-    if (path.endsWith('/multisig-transactions/')) pending.push({ ...b, safeTxHash: b.contractTransactionHash, confirmationsRequired: 2, confirmations: [{ owner: b.sender, signature: b.signature, submissionDate: new Date().toISOString() }], submissionDate: new Date().toISOString(), dataDecoded: { method: 'transfer', parameters: [{ name: 'to', type: 'address', value: carol.address }, { name: 'value', type: 'uint256', value: E(10).toString() }] } });
-    if (path.includes('/confirmations/')) { const h = path.split('/')[6]; const t = pending.find((x) => x.safeTxHash === h); t.confirmations.push({ owner: getAddress(owners[1].address), signature: b.signature, submissionDate: new Date().toISOString() }); }
-    return reply(201, {});
+  if (path.startsWith('/queue/')) {
+    if (opts.method === 'POST') {
+      const b = JSON.parse(opts.body); posted.push({ path, body: b });
+      if (path === '/queue/api/v1/multisig-transactions') {
+        assert.equal(b.chainId, 56); assert.ok(Array.isArray(b.signatures) && b.signatures.length === 1);
+        const tx = { to: b.to, value: b.value, data: b.data, operation: b.operation, safeTxGas: b.safeTxGas, baseGas: b.baseGas, gasPrice: b.gasPrice, gasToken: b.gasToken || ZERO, refundReceiver: b.refundReceiver || ZERO, nonce: b.nonce };
+        const h = computeSafeTxHash(b.safe, tx);
+        pending.push({ chainId: 56, safe: b.safe, ...tx, gasToken: null, refundReceiver: null, safeTxHash: h, txHash: null, created: new Date().toISOString(), notes: b.notes, confirmations: [{ signature: b.signatures[0], created: new Date().toISOString() }] });
+        return reply(201, { safeTxHash: h });
+      }
+      const m = path.match(/^\/queue\/api\/v1\/multisig-transactions\/(0x[0-9a-f]{64})\/signatures$/);
+      if (m) { const t = pending.find((x) => x.safeTxHash === m[1]); if (!t) return reply(404, {}); for (const sg of b.signatures) t.confirmations.push({ signature: sg, created: new Date().toISOString() }); return reply(201, [{ signature: b.signatures[0] }]); }
+      return reply(404, {});
+    }
+    if (path === '/queue/api/v1/multisig-transactions/queue') { assert.equal(u.searchParams.get('safes'), SAFE + ':56'); return reply(200, { count: pending.length, next: null, previous: null, results: pending }); }
+    return reply(404, {});
   }
-  if (path.includes('/multisig-transactions/') && u.searchParams.get('executed') === 'false') return reply(200, { results: pending });
+  if (opts.method === 'POST') return reply(410, { detail: 'Transaction Service write endpoints are retired' });
   if (path.includes('/multisig-transactions/')) return reply(200, { results: [] });
   if (path.includes('/transfers/')) return reply(200, { results: [{ type: 'ERC20_TRANSFER', executionDate: new Date().toISOString(), blockNumber: 1390, transactionHash: '0x' + '9'.repeat(64), to: SAFE, from: founder.address, value: E(250_000).toString(), tokenAddress: ASSETS.USDT.address, tokenInfo: { symbol: 'USDT', decimals: 18 } }] });
   return reply(404, {});
 }
 
-
-export { ART, TOKEN, E, founder, alice, bob, carol, admin, stranger, owners, SAFE, HEAD, NOW, T0, ZERO, transfers, bal, rpc, posted, safeFetch };
+export { ART, TOKEN, E, founder, alice, bob, carol, admin, stranger, owners, SAFE, HEAD, NOW, T0, ZERO, transfers, bal, rpc, posted, safeFetch, setFork, bh, txh };
 export const getPending = () => pending;

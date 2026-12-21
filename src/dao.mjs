@@ -26,7 +26,8 @@ export function createDao({ db, chain, cfg, indexer }) {
     const starts = new Date(p.starts_at).getTime(), ends = new Date(p.ends_at).getTime();
     const status = p.cancelled_at ? 'cancelled' : now < starts ? 'scheduled' : now < ends ? 'open' : 'closed';
     const quorumMet = voted >= quorumNeed && voted > 0n;
-    const outcome = status !== 'closed' ? null : !quorumMet ? 'no_quorum' : w[0] > w[1] ? 'passed' : 'rejected';
+    const reorged = !!p.snapshot_reorged_at;
+    const outcome = status !== 'closed' ? null : reorged ? 'invalid' : !quorumMet ? 'no_quorum' : w[0] > w[1] ? 'passed' : 'rejected';
     const pct = (a, b) => (b === 0n ? 0 : Number((a * 1000000n) / b) / 10000);
     return {
       id: p.id, number: p.number, category: p.category, title: { en: p.title_en, ko: p.title_ko }, body: { en: p.body_en, ko: p.body_ko },
@@ -36,25 +37,31 @@ export function createDao({ db, chain, cfg, indexer }) {
       tally: DAO_CHOICES.map((c, i) => ({ choice: c, voters: n[i], weightRaw: w[i].toString(), weight: formatUnits(w[i], 18), share: pct(w[i], voted) })),
       voters: n[0] + n[1] + n[2], votedRaw: voted.toString(), eligibleRaw: eligible.toString(), eligible: formatUnits(eligible, 18),
       participation: pct(voted, eligible), quorumRaw: quorumNeed.toString(), quorum: formatUnits(quorumNeed, 18), quorumMet,
-      advisory: true,
+      advisory: true, snapshotReorged: reorged, excluded: p.excluded || [],
     };
   }
-  const SELECT = 'select id, number, category, title_en, title_ko, body_en, body_ko, snapshot_block::text as snapshot_block, snapshot_hash, starts_at, ends_at, quorum_bps, eligible_supply::text as eligible_supply, created_by, created_at, cancelled_at from public.dao_proposals';
+  const SELECT = 'select id, number, category, title_en, title_ko, body_en, body_ko, snapshot_block::text as snapshot_block, snapshot_hash, starts_at, ends_at, quorum_bps, eligible_supply::text as eligible_supply, created_by, created_at, cancelled_at, exclusions_frozen, snapshot_reorged_at from public.dao_proposals';
+  // Exclusions are frozen per proposal at creation (address + snapshot balance) and published.
+  async function frozenExcluded(p) {
+    if (!p.exclusions_frozen) return (await excluded()).map((a) => ({ address: a, reason: 'config', balanceRaw: null }));
+    return (await db.query('select address, reason, balance::text as balance from public.dao_proposal_exclusions where proposal_id = $1 order by address', [p.id])).rows.map((r) => ({ address: r.address, reason: r.reason, balanceRaw: r.balance }));
+  }
+  async function withEx(p) { p.excluded = (await frozenExcluded(p)).map((e) => ({ address: getAddress(e.address), reason: e.reason, balanceRaw: e.balanceRaw, balance: e.balanceRaw == null ? null : formatUnits(BigInt(e.balanceRaw), 18) })); return p; }
   async function tally(id) { return (await db.query('select choice, voters::text as voters, weight from public.dao_tally($1)', [id])).rows; }
   async function getRow(id) { if (!B32.test(String(id))) fail('INVALID_INPUT'); const r = await db.query(SELECT + ' where id = $1', [lower(id)]); if (!r.rows[0]) fail('PROPOSAL_NOT_FOUND', 404); return r.rows[0]; }
 
   async function list({ state = 'all', category } = {}) {
     const rows = (await db.query(SELECT + ' order by number desc limit 200')).rows;
     const out = [];
-    for (const p of rows) { if (category && p.category !== category) continue; const s = shape(p, await tally(p.id)); if (state === 'all' || s.status === state || (state === 'past' && (s.status === 'closed' || s.status === 'cancelled'))) out.push(s); }
+    for (const p of rows) { if (category && p.category !== category) continue; await withEx(p); const s = shape(p, await tally(p.id)); if (state === 'all' || s.status === state || (state === 'past' && (s.status === 'closed' || s.status === 'cancelled'))) out.push(s); }
     return out;
   }
   async function get(id, voter) {
-    const p = await getRow(id), s = shape(p, await tally(p.id));
+    const p = await withEx(await getRow(id)), s = shape(p, await tally(p.id));
     if (voter && isAddress(voter)) {
       const v = (await db.query('select choice, weight::text as weight, created_at from public.dao_votes where proposal_id = $1 and voter = $2', [p.id, lower(voter)])).rows[0];
       s.myVote = v ? { choice: DAO_CHOICES[v.choice], weightRaw: v.weight, weight: formatUnits(BigInt(v.weight), 18), at: new Date(v.created_at).toISOString() } : null;
-      const ex = (await excluded()).includes(lower(voter));
+      const ex = p.excluded.some((e) => lower(e.address) === lower(voter));
       const power = ex ? 0n : await balanceAt(db, voter, Number(p.snapshot_block));
       s.myPower = { excluded: ex, weightRaw: power.toString(), weight: formatUnits(power, 18) };
     }
@@ -89,12 +96,15 @@ export function createDao({ db, chain, cfg, indexer }) {
     if (msg.snapshotBlock < indexed - 20000) fail('SNAPSHOT_TOO_OLD');
     const blk = await chain.block(msg.snapshotBlock);
     if (Number(blk.timestamp) > msg.startsAt) fail('SNAPSHOT_AFTER_START');
-    let eligible = TOTAL_SUPPLY;
-    for (const a of await excluded()) eligible -= await balanceAt(db, a, msg.snapshotBlock);
+    let eligible = TOTAL_SUPPLY; const frozen = [];
+    for (const r of (await db.query('select address, reason from public.dao_excluded_voters order by address')).rows) { const b = await balanceAt(db, r.address, msg.snapshotBlock); eligible -= b; frozen.push([r.address, r.reason, b.toString()]); }
     const id = proposalId(cfg.token, msg);
     try {
-      await db.query('insert into public.dao_proposals (id, category, title_en, title_ko, body_en, body_ko, snapshot_block, snapshot_hash, starts_at, ends_at, quorum_bps, eligible_supply, created_by, created_sig) values ($1,$2,$3,$4,$5,$6,$7,$8,to_timestamp($9),to_timestamp($10),$11,$12,$13,$14)',
-        [id, msg.category, msg.titleEn, msg.titleKo, bodyEn, bodyKo, msg.snapshotBlock, lower(blk.hash), msg.startsAt, msg.endsAt, msg.quorumBps, eligible.toString(), lower(signer), lower(input.signature)]);
+      await db.tx(async (t) => {
+        await t.query('insert into public.dao_proposals (id, category, title_en, title_ko, body_en, body_ko, snapshot_block, snapshot_hash, starts_at, ends_at, quorum_bps, eligible_supply, created_by, created_sig, exclusions_frozen) values ($1,$2,$3,$4,$5,$6,$7,$8,to_timestamp($9),to_timestamp($10),$11,$12,$13,$14,true)',
+          [id, msg.category, msg.titleEn, msg.titleKo, bodyEn, bodyKo, msg.snapshotBlock, lower(blk.hash), msg.startsAt, msg.endsAt, msg.quorumBps, eligible.toString(), lower(signer), lower(input.signature)]);
+        for (const [a, why, b] of frozen) await t.query('insert into public.dao_proposal_exclusions (proposal_id, address, reason, balance) values ($1,$2,$3,$4)', [id, a, why, b]);
+      });
     } catch (e) { if (e.code === '23505' || /duplicate|unique/i.test(e.message)) fail('DUPLICATE_PROPOSAL', 409); throw e; }
     return get(id);
   }
@@ -119,7 +129,10 @@ export function createDao({ db, chain, cfg, indexer }) {
     const s = shape(p, []); if (s.status !== 'open') fail(s.status === 'cancelled' ? 'PROPOSAL_CANCELLED' : 'VOTING_CLOSED', 409);
     let signer; try { signer = verifyTypedData(domain, BALLOT_TYPES, { proposalId: p.id, choice, voter }, input.signature); } catch { fail('BAD_SIGNATURE'); }
     if (lower(signer) !== lower(voter)) fail('BAD_SIGNATURE');
-    if ((await excluded()).includes(lower(voter))) fail('VOTER_EXCLUDED', 403);
+    if (p.snapshot_reorged_at) fail('SNAPSHOT_REORGED', 409);
+    if ((await frozenExcluded(p)).some((e) => e.address === lower(voter))) fail('VOTER_EXCLUDED', 403);
+    const snap = await chain.block(Number(p.snapshot_block));
+    if (!snap || lower(snap.hash) !== lower(p.snapshot_hash)) { await db.query('update public.dao_proposals set snapshot_reorged_at = now() where id = $1 and snapshot_reorged_at is null', [p.id]); fail('SNAPSHOT_REORGED', 409); }
     if ((await chain.code(voter)) !== '0x') fail('CONTRACT_WALLET_UNSUPPORTED');
     const weight = await balanceAt(db, voter, Number(p.snapshot_block));
     if (weight <= 0n) fail('NO_VOTING_POWER');
@@ -127,7 +140,7 @@ export function createDao({ db, chain, cfg, indexer }) {
       await db.query('insert into public.dao_votes (proposal_id, voter, choice, weight, signature) values ($1,$2,$3,$4,$5)', [p.id, lower(voter), choice, weight.toString(), lower(input.signature)]);
     } catch (e) {
       if (e.code === '23505' || /duplicate|unique/i.test(e.message)) fail('ALREADY_VOTED', 409);
-      if (/VOTING_CLOSED|PROPOSAL_CANCELLED|VOTER_EXCLUDED/.test(e.message)) fail(e.message.match(/VOTING_CLOSED|PROPOSAL_CANCELLED|VOTER_EXCLUDED/)[0], 409);
+      if (/VOTING_CLOSED|PROPOSAL_CANCELLED|VOTER_EXCLUDED|SNAPSHOT_REORGED/.test(e.message)) fail(e.message.match(/VOTING_CLOSED|PROPOSAL_CANCELLED|VOTER_EXCLUDED|SNAPSHOT_REORGED/)[0], 409);
       throw e;
     }
     return { accepted: true, proposalId: p.id, voter, choice: DAO_CHOICES[choice], weightRaw: weight.toString(), weight: formatUnits(weight, 18) };
@@ -139,5 +152,13 @@ export function createDao({ db, chain, cfg, indexer }) {
       .map((v) => ({ voter: getAddress(v.voter), choice: DAO_CHOICES[v.choice], weightRaw: v.weight, weight: formatUnits(BigInt(v.weight), 18), signature: v.signature, at: new Date(v.created_at).toISOString() }));
   }
 
-  return { syncExcluded, list, get, create, cancel, vote, votes, snapshotSuggestion, isAdmin, domain };
+  // Treasury gate: a Safe transaction may cite a proposal only if the vote is over,
+  // reached quorum, passed (For > Against), was not cancelled and its snapshot was not reorganised.
+  async function decision(id) {
+    const s = await get(id);
+    const passed = s.status === 'closed' && s.outcome === 'passed' && !s.snapshotReorged && !s.cancelledAt;
+    return { id: s.id, number: s.number, category: s.category, status: s.status, outcome: s.outcome, passed, endsAt: s.endsAt };
+  }
+
+  return { syncExcluded, list, get, create, cancel, vote, votes, snapshotSuggestion, decision, isAdmin, domain };
 }

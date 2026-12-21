@@ -1,21 +1,26 @@
-# Free test deployment only. For production, review resource, rate, availability and security requirements.
+# One-click deploy on Render (render.com > New > Blueprint). Fill the env values in the dashboard.
 services:
   - type: web
     name: xiron-server
     runtime: docker
-    plan: free
-    region: frankfurt
+    plan: starter
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
         sync: false
+      - key: DATABASE_CA_CERT
+        sync: false
       - key: BSC_RPC_URLS
-        value: https://bsc-rpc.publicnode.com,https://bsc-dataseed.bnbchain.org
+        sync: false
       - key: TOKEN_DEPLOY_BLOCK
         sync: false
       - key: DAO_ADMINS
         sync: false
       - key: DAO_EXCLUDED_VOTERS
         sync: false
+      - key: SAFE_ADDRESS
+        sync: false
+      - key: SAFE_API_KEY
+        sync: false
       - key: CORS_ORIGINS
-        value: https://www.xiron.io,https://xiron.io
+        sync: false
