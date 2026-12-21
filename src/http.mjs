@@ -11,7 +11,7 @@ const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-or
 export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState, deployInfo = {}, log = console }) {
   const hits = new Map();
   const limited = (key, max) => { const now = Date.now(); const h = hits.get(key); if (!h || now - h.t > 60000) { hits.set(key, { t: now, n: 1 }); if (hits.size > 20000) hits.clear(); return false; } return ++h.n > max; };
-  const cors = (req) => { const o = req.headers.origin; if (!o) return {}; if (cfg.corsOrigins.includes(o)) return { 'Access-Control-Allow-Origin': o, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS' }; return null; };
+  const cors = (req) => { const o = req.headers.origin; if (!o) return {}; try { const h = new URL(o).host; if (h && (h === req.headers.host || h === req.headers['x-forwarded-host'])) return {}; } catch { /* bad origin */ } if (cfg.corsOrigins.includes(o)) return { 'Access-Control-Allow-Origin': o, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS' }; return null; };
   const send = (res, status, body, extra = {}) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC, ...extra }); res.end(JSON.stringify(body)); };
   async function readBody(req) {
     if (!String(req.headers['content-type'] || '').startsWith('application/json')) fail('JSON_REQUIRED', 415);

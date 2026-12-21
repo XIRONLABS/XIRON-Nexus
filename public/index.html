@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>XIRON AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Password : XIRON">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XIRON AI">
+<meta property="og:title" content="XIRON AI">
+<meta property="og:description" content="Password : XIRON">
+<meta property="og:url" content="https://www.xiron.io/">
+<meta property="og:image" content="https://www.xiron.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XIRON">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XIRON AI">
+<meta name="twitter:description" content="Password : XIRON">
+<meta name="twitter:image" content="https://www.xiron.io/og-image.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script src="./support.js"></script>
+<script src="./three.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Orbitron:wght@800&amp;display=swap" rel="stylesheet">
+<style>
+.soc{border:1px solid #1A3537;background:rgba(255,255,255,0.02);transition:border-color .2s,background .2s,box-shadow .2s,transform .15s}.soc svg{fill:#8FA5A3;transition:fill .2s}.soc:hover,.soc.on{border-color:#D7F25C;background:rgba(215,242,92,0.1);box-shadow:0 0 18px rgba(215,242,92,0.2)}.soc:hover svg,.soc.on svg{fill:#D7F25C}.soc:active{transform:scale(0.94)}.soc:focus-visible{outline:2px solid #D7F25C;outline-offset:2px}
+@keyframes v-blink{0%,49%{opacity:1}50%,100%{opacity:0.15}}.v-cur-on{animation:v-blink 1s steps(1) infinite}.v-disp:focus-within{border-color:rgba(215,242,92,0.9)!important}
+.x-btn,.x-row,.x-chip,.x-q,.x-nav{transition:background .25s,border-color .25s,color .25s,transform .15s}.x-btn:hover{background:rgba(215,242,92,0.1)}.x-btn:hover .x-arr{transform:translateX(4px)}.x-arr{display:inline-block;transition:transform .2s}.x-row:hover{background:rgba(120,220,210,0.06)!important}.x-btn:active,.x-row:active,.x-chip:active,.x-nav:active{transform:scale(0.98)}.x-nav:hover{border-color:#D7F25C!important;color:#D7F25C!important}.x-q:hover{color:#D7F25C!important}
+.f-spin{transform-origin:250px 250px;transform-box:view-box;animation:v-spin 9s linear infinite}.f-spin2{transform-origin:250px 250px;transform-box:view-box;animation:v-spin 30s linear infinite reverse}.r-now{animation:r-pulse 2s ease-in-out infinite}@keyframes r-pulse{50%{box-shadow:0 0 0 12px rgba(215,242,92,0)}}
+body{margin:0;background:#01080a;color:#E6EEEC;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#E6EEEC}a:hover{color:#D7F25C}
+.e-ph{transition:opacity .7s ease,transform .7s ease}
+.e-ld{transition:opacity .6s ease,visibility .6s}
+.v-door{transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1.1s ease}
+.v-ticks{transform-origin:150px 150px;animation:v-spin 60s linear infinite}
+.v-ring{transform-origin:150px 150px;animation:v-spin 18s linear infinite reverse}
+.v-wheel{transform-origin:150px 150px;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.v-bolt{transition:transform .45s ease}
+.v-ticks,.v-ring,.v-wheel{transform-box:view-box}
+.v-opening .v-bolt,.v-open .v-bolt{transform:translateX(-16px)}
+.v3d-on.v-opening .v-pad,.v3d-on.v-open .v-pad,.v3d-on.v-opening [data-vlogo],.v3d-on.v-open [data-vlogo],.v-opening [data-vmail],.v-open [data-vmail]{opacity:0!important;pointer-events:none;transition:opacity .6s ease .3s}
+.v-opening .v-wheel,.v-open .v-wheel{transform:rotate(300deg)}
+.v-open .v-door{transform:scale(1.9) rotate(-40deg);opacity:0}
+.v-error .v-field{animation:v-shake .45s}
+.v-ld-form{transition:opacity .5s ease}
+.v-pad{left:50%;bottom:clamp(20px,4.5vh,44px);transform:translateX(-50%)}
+.v3d-on .v-pad{bottom:auto!important;transform:translate(-50%,-50%)!important;padding:10px!important;gap:8px!important}
+.v3d-on .v-pad input,.v3d-on .v-pad button{min-height:44px!important}
+@keyframes v-spin{to{transform:rotate(360deg)}}
+@keyframes v-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.e-dot{transition:background .4s,border-color .4s,width .4s}
+.e-nav a{text-decoration:none;opacity:.8}.e-nav a:hover{opacity:1}
+@keyframes e-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.e-scrim{background:linear-gradient(90deg,rgba(1,8,10,0.92) 0%,rgba(1,8,10,0.6) 34%,rgba(1,8,10,0) 56%)}
+@media (max-width:760px){.e-side{display:none!important}.e-navl{display:none!important}.e-scrim{background:linear-gradient(0deg,rgba(1,8,10,0.96) 0%,rgba(1,8,10,0.8) 42%,rgba(1,8,10,0) 64%)}.e-intro{bottom:50px!important}.e-intro h1{font-size:56px!important}.e-bob{display:none!important}}
+@media (prefers-reduced-motion:reduce){.f-spin,.f-spin2,.r-now{animation:none}.e-bob{animation:none!important}.v-ticks,.v-ring,.v-error .v-field{animation:none}.v-door,.v-wheel,.v-bolt{transition:none}.e-ph,.e-ld{transition:none}}
+</style>
+</helmet>
+<div data-ld class="e-ld {{vaultCls}} {{v3dCls}}" aria-hidden="{{ldHidden}}" style="pointer-events: {{ldPe}}; position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse 60% 50% at 50% 40%, #0c1a1c, #01080a 72%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; overflow-y: auto; padding: 24px; box-sizing: border-box; opacity: {{ldOp}}; visibility: {{ldVis}}">
+<canvas data-vault aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+<button type="button" data-vhub onClick="{{hubTap}}" aria-label="Unlock" title="Unlock" style="position: absolute; z-index: 3; left: -200px; top: -200px; width: 80px; height: 80px; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent"></button>
+<div data-vlogo style="position: absolute; z-index: 2; top: 0; left: 0; height: 76px; display: flex; align-items: center; gap: calc(12px * var(--ls, 1)); padding: 0 clamp(16px, 3vw, 32px); color: #E6EEEC; transform-origin: left center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8))"><svg viewBox="30 26 644 192" aria-hidden="true" style="display: block; overflow: visible; height: calc(40px * var(--ls, 1)); width: auto"><defs><linearGradient id="crB61" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.34" stop-color="#D6DADD"/><stop offset="0.5" stop-color="#7E858C"/><stop offset="0.6" stop-color="#F1F3F4"/><stop offset="1" stop-color="#9BA2A8"/></linearGradient><linearGradient id="lmB61" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FFC2"/><stop offset="0.4" stop-color="#CDF24A"/><stop offset="0.52" stop-color="#6E8E14"/><stop offset="0.66" stop-color="#D4F45A"/><stop offset="1" stop-color="#9CC21E"/></linearGradient><linearGradient id="lbB61" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8DB51A"/><stop offset="0.6" stop-color="#CDF24A"/><stop offset="1" stop-color="#F6FFD0"/></linearGradient></defs><polygon points="40,64 96,64 196,214 140,214" fill="url(#lmB61)"/><path d="M34,214 C104,146 190,70 318,30 C214,84 142,150 96,214 Z" fill="url(#lbB61)"/><path transform="translate(18 0)" d="M212.0 206.0V106.63H236.04V206.0ZM347.04 206.0 311.11 171.00H342.94L372.72 199.75V206.0ZM251.46 206.0V106.77H348.56Q355.21 106.77 360.75 109.46Q366.29 112.15 369.64 116.70Q372.99 121.25 372.99 126.62V152.80Q372.99 158.18 369.64 162.73Q366.29 167.28 360.75 169.96Q355.21 172.65 348.56 172.65L275.76 172.77V206.0ZM276.74 152.64H347.41Q347.82 152.64 348.10 152.42Q348.39 152.19 348.39 151.86V127.45Q348.39 127.12 348.10 126.88Q347.82 126.65 347.41 126.65H276.74Q276.34 126.65 276.05 126.88Q275.76 127.12 275.76 127.45V151.86Q275.76 152.19 276.05 152.42Q276.34 152.64 276.74 152.64ZM414.65 206.0Q408.00 206.0 402.46 203.32Q396.92 200.64 393.65 196.11Q390.37 191.58 390.37 186.15V126.48Q390.37 121.05 393.65 116.52Q396.92 111.99 402.46 109.31Q408.00 106.63 414.65 106.63H487.62Q494.22 106.63 499.71 109.31Q505.21 111.99 508.55 116.52Q511.90 121.05 511.90 126.48V186.15Q511.90 191.58 508.55 196.11Q505.21 200.64 499.71 203.32Q494.22 206.0 487.62 206.0ZM415.66 186.01H486.33Q486.73 186.01 487.02 185.77Q487.31 185.53 487.31 185.21V127.42Q487.31 127.10 487.02 126.86Q486.73 126.62 486.33 126.62H415.66Q415.25 126.62 414.97 126.86Q414.68 127.10 414.68 127.42V185.21Q414.68 185.53 414.97 185.77Q415.25 186.01 415.66 186.01ZM530.47 206.0V106.63H556.24L627.40 175.91V106.63H652.0V206.0H626.22L554.77 136.48V206.0Z" fill="url(#crB61)"/></svg></div>
+<a data-vmail href="mailto:cs@xiron.io" style="position: absolute; z-index: 4; right: clamp(16px, 4vw, 40px); bottom: 12px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #D7F25C; text-decoration: none; text-shadow: 0 0 10px rgba(215,242,92,0.45)">cs@xiron.io</a>
+<div aria-hidden="{{ldHidden}}" style="position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: {{blkOp}}; transition: opacity .45s ease; background: radial-gradient(ellipse 70% 55% at 50% 50%, #0b1618 0%, #030607 55%, #000 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px; width: min(320px, 72vw)">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #6F8583"><span>LOADING</span><span role="status" style="color: #D7F25C; font-variant-numeric: tabular-nums">{{pct}}%</span></div>
+<div style="position: relative; height: 3px; border-radius: 3px; background: #142224; overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pctW}}; border-radius: 3px; background: linear-gradient(90deg, #8FB52E, #D7F25C); box-shadow: 0 0 12px rgba(215,242,92,0.7)"></div></div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%), linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 12%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.45) 100%)"></div>
+
+<div class="v-wrap" data-vanchor style="display: {{wrapDisp}}; position: relative; width: min(460px, 86vw, 52vh); aspect-ratio: 1 / 1; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.6))">
+<svg class="v-door" viewBox="0 0 300 300" width="100%" height="100%" style="display: {{svgDisp}}" role="img" aria-label="XIRON steel treasury vault door">
+<defs>
+<linearGradient id="vFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e979b"/><stop offset="0.45" stop-color="#3b4346"/><stop offset="1" stop-color="#15191b"/></linearGradient>
+<linearGradient id="vBevel" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9aa3a6"/><stop offset="0.5" stop-color="#2a3134"/><stop offset="1" stop-color="#0d1012"/></linearGradient>
+<radialGradient id="vFace" cx="0.38" cy="0.32" r="0.85"><stop offset="0" stop-color="#c3cacc"/><stop offset="0.35" stop-color="#8a9396"/><stop offset="0.75" stop-color="#4b5457"/><stop offset="1" stop-color="#2a3134"/></radialGradient>
+<linearGradient id="vSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.85" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="vBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e8e9"/><stop offset="0.5" stop-color="#7d878a"/><stop offset="1" stop-color="#3a4245"/></linearGradient>
+<linearGradient id="vChrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6669"/><stop offset="0.45" stop-color="#f1f4f4"/><stop offset="1" stop-color="#6a7376"/></linearGradient>
+<radialGradient id="vKnob" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#a9b2b4"/><stop offset="1" stop-color="#3f474a"/></radialGradient>
+<radialGradient id="vHub" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#3a4447"/><stop offset="1" stop-color="#0b1113"/></radialGradient>
+<radialGradient id="vRiv" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d9dfe0"/><stop offset="1" stop-color="#3c4447"/></radialGradient>
+</defs>
+<circle cx="150" cy="150" r="148" fill="url(#vFrame)"/>
+<circle cx="150" cy="150" r="140" fill="url(#vBevel)"/>
+<circle cx="150" cy="150" r="136" fill="#1a1f21"/>
+<g transform="rotate(0 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(20 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(40 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(60 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(80 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(100 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(120 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(140 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(160 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(180 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(200 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(220 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(240 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(260 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(280 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(300 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(320 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g><g transform="rotate(340 150 150)"><circle cx="150" cy="12" r="3.2" fill="url(#vRiv)"/><circle cx="149.2" cy="11.2" r="1" fill="#ffffff" opacity="0.7"/></g>
+<g class="v-ticks"><circle cx="150" cy="150" r="129" fill="none" stroke="#0b0e0f" stroke-width="8"/><circle cx="150" cy="150" r="129" fill="none" stroke="#9aa3a6" stroke-width="5" stroke-dasharray="1 4.65"/><circle cx="150" cy="150" r="129" fill="none" stroke="#D7F25C" stroke-width="5" stroke-dasharray="2 65.55"/></g>
+<circle cx="150" cy="150" r="122" fill="url(#vFace)" stroke="#1a1f21" stroke-width="2"/>
+<circle cx="150" cy="150" r="30" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="38" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="42" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="46" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="50" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="54" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="62" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="66" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="70" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="74" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="78" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="82" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="86" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="90" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="94" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="98" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="102" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="106" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/><circle cx="150" cy="150" r="110" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/><circle cx="150" cy="150" r="114" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+<circle cx="150" cy="150" r="122" fill="url(#vSheen)"/>
+<g transform="rotate(0 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(45 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(90 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(135 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(180 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(225 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(270 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g><g transform="rotate(315 150 150)"><g class="v-bolt"><rect x="226" y="141" width="30" height="18" rx="4" fill="url(#vBolt)" stroke="#2b3235" stroke-width="1"/><rect x="228" y="143" width="26" height="4" rx="2" fill="#ffffff" opacity="0.35"/></g></g>
+<circle cx="150" cy="150" r="98" fill="none" stroke="#2a3134" stroke-width="3"/>
+<circle cx="150" cy="150" r="96.5" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
+<circle class="v-ring" cx="150" cy="150" r="90" fill="none" stroke="#D7F25C" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="36 10 3 10"/>
+<g class="v-wheel"><g transform="rotate(0 150 150)"><rect x="145" y="78" width="10" height="50" rx="5" fill="url(#vChrome)" stroke="#3a4346" stroke-width="0.8"/><circle cx="150" cy="76" r="9" fill="url(#vKnob)" stroke="#3a4346" stroke-width="0.8"/></g><g transform="rotate(120 150 150)"><rect x="145" y="78" width="10" height="50" rx="5" fill="url(#vChrome)" stroke="#3a4346" stroke-width="0.8"/><circle cx="150" cy="76" r="9" fill="url(#vKnob)" stroke="#3a4346" stroke-width="0.8"/></g><g transform="rotate(240 150 150)"><rect x="145" y="78" width="10" height="50" rx="5" fill="url(#vChrome)" stroke="#3a4346" stroke-width="0.8"/><circle cx="150" cy="76" r="9" fill="url(#vKnob)" stroke="#3a4346" stroke-width="0.8"/></g><circle cx="150" cy="150" r="32" fill="url(#vChrome)" stroke="#2b3235" stroke-width="1.5"/><circle cx="150" cy="150" r="25" fill="url(#vHub)" stroke="#8e979b" stroke-width="1"/></g>
+<g transform="translate(136 136) scale(0.4375)"><g transform="rotate(0 32 32)"><polygon points="5,5 22,14 26,26" fill="#EEF4F3"/><polygon points="5,5 14,22 26,26" fill="#8FA3A0"/></g><g transform="rotate(90 32 32)"><polygon points="5,5 22,14 26,26" fill="#EEF4F3"/><polygon points="5,5 14,22 26,26" fill="#8FA3A0"/></g><g transform="rotate(180 32 32)"><polygon points="5,5 22,14 26,26" fill="#EEF4F3"/><polygon points="5,5 14,22 26,26" fill="#8FA3A0"/></g><g transform="rotate(270 32 32)"><polygon points="5,5 22,14 26,26" fill="#EEF4F3"/><polygon points="5,5 14,22 26,26" fill="#8FA3A0"/></g><rect x="28" y="28" width="8" height="8" transform="rotate(45 32 32)" fill="#D7F25C"/></g>
+</svg>
+</div>
+<form class="v-ld-form v-pad" onSubmit="{{unlock}}" style="position: absolute; z-index: 2; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; width: min(460px, calc(100vw - 32px)); padding: 12px; box-sizing: border-box; border-radius: 10px; border: 1px solid #3A474A; background: linear-gradient(170deg, rgba(28,35,38,0.92), rgba(6,10,12,0.94) 65%); box-shadow: 0 18px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08); backdrop-filter: blur(6px)">
+<label for="v-key" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Access key</label>
+<div class="v-field v-disp" style="position: relative; flex: 4 1 200px; min-width: 0; min-height: 52px; box-sizing: border-box; border: 1px solid {{keyBorder}}; border-radius: 6px; background: #020C0E; box-shadow: inset 0 0 22px rgba(0,0,0,0.9), 0 0 16px {{keyGlow}}; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; pointer-events: none">
+<sc-for list="{{keyCells}}" as="c" hint-placeholder-count="5">
+<div style="position: relative; display: flex; align-items: center; justify-content: center; width: 26px; height: 28px; border-radius: 3px; border: 1px solid {{c.bd}}; background: {{c.bg}}; box-shadow: {{c.sh}}; transition: border-color .15s, background .15s, box-shadow .15s"><div class="{{c.dot}}" style="width: 15px; height: 15px; transform: scale({{c.sc}}); background: {{c.fg}}; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 0 4px {{c.fg}}); transition: transform .18s ease"></div><div class="{{c.cur}}" style="position: absolute; left: 6px; right: 6px; bottom: 4px; height: 2px; background: {{c.ln}}"></div></div>
+</sc-for>
+</div>
+<input id="v-key" data-key onKeyDown="{{onKey}}" onInput="{{onKeyIn}}" type="password" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Access key" style="position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; text-align: center; cursor: text">
+</div>
+<button type="button" onClick="{{unlock}}" aria-label="Unlock" style="flex: 1 0 120px; max-width: 100%; min-height: 52px; padding: 0 26px; border: 1px solid rgba(215,242,92,0.5); border-radius: 6px; background: rgba(215,242,92,0.1); color: #E9FBA0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.3em; cursor: pointer; box-shadow: 0 0 16px rgba(215,242,92,0.15)">UNLOCK</button>
+<div class="v-meta" style="flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em"><span style="color: #7C9290">HINT · X + IRON</span><span role="status" aria-live="polite" style="color: {{msgCol}}">{{vaultMsg}}</span></div>
+</form>
+</div>
+
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; background: #061518; border-bottom: 1px solid #1F3B3E; box-shadow: 0 10px 30px rgba(0,0,0,0.45)">
+<a href="#top" aria-label="XIRON home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EEEC"><svg viewBox="30 26 644 192" aria-hidden="true" style="display: block; overflow: visible; height: 40px; width: auto"><defs><linearGradient id="crB62" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.34" stop-color="#D6DADD"/><stop offset="0.5" stop-color="#7E858C"/><stop offset="0.6" stop-color="#F1F3F4"/><stop offset="1" stop-color="#9BA2A8"/></linearGradient><linearGradient id="lmB62" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FFC2"/><stop offset="0.4" stop-color="#CDF24A"/><stop offset="0.52" stop-color="#6E8E14"/><stop offset="0.66" stop-color="#D4F45A"/><stop offset="1" stop-color="#9CC21E"/></linearGradient><linearGradient id="lbB62" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8DB51A"/><stop offset="0.6" stop-color="#CDF24A"/><stop offset="1" stop-color="#F6FFD0"/></linearGradient></defs><polygon points="40,64 96,64 196,214 140,214" fill="url(#lmB62)"/><path d="M34,214 C104,146 190,70 318,30 C214,84 142,150 96,214 Z" fill="url(#lbB62)"/><path transform="translate(18 0)" d="M212.0 206.0V106.63H236.04V206.0ZM347.04 206.0 311.11 171.00H342.94L372.72 199.75V206.0ZM251.46 206.0V106.77H348.56Q355.21 106.77 360.75 109.46Q366.29 112.15 369.64 116.70Q372.99 121.25 372.99 126.62V152.80Q372.99 158.18 369.64 162.73Q366.29 167.28 360.75 169.96Q355.21 172.65 348.56 172.65L275.76 172.77V206.0ZM276.74 152.64H347.41Q347.82 152.64 348.10 152.42Q348.39 152.19 348.39 151.86V127.45Q348.39 127.12 348.10 126.88Q347.82 126.65 347.41 126.65H276.74Q276.34 126.65 276.05 126.88Q275.76 127.12 275.76 127.45V151.86Q275.76 152.19 276.05 152.42Q276.34 152.64 276.74 152.64ZM414.65 206.0Q408.00 206.0 402.46 203.32Q396.92 200.64 393.65 196.11Q390.37 191.58 390.37 186.15V126.48Q390.37 121.05 393.65 116.52Q396.92 111.99 402.46 109.31Q408.00 106.63 414.65 106.63H487.62Q494.22 106.63 499.71 109.31Q505.21 111.99 508.55 116.52Q511.90 121.05 511.90 126.48V186.15Q511.90 191.58 508.55 196.11Q505.21 200.64 499.71 203.32Q494.22 206.0 487.62 206.0ZM415.66 186.01H486.33Q486.73 186.01 487.02 185.77Q487.31 185.53 487.31 185.21V127.42Q487.31 127.10 487.02 126.86Q486.73 126.62 486.33 126.62H415.66Q415.25 126.62 414.97 126.86Q414.68 127.10 414.68 127.42V185.21Q414.68 185.53 414.97 185.77Q415.25 186.01 415.66 186.01ZM530.47 206.0V106.63H556.24L627.40 175.91V106.63H652.0V206.0H626.22L554.77 136.48V206.0Z" fill="url(#crB62)"/></svg></a>
+<nav class="e-nav e-navl" aria-label="Main" style="display: flex; gap: 34px; font-size: 15px"><a href="#top">Home</a><a href="#protocol">Protocol</a><a href="#app">NEXUS</a><a href="docs.html">Docs</a><a href="#contact">Contact</a></nav>
+<div style="display: flex; align-items: center; gap: 8px; transform: translateY(6px)"><a href="app/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #D7F25C; color: #08180a; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1; white-space: nowrap">NEXUS</a><a href="docs.html" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; line-height: 1; white-space: nowrap">Docs →</a></div>
+</header>
+
+<div id="top" data-wrap style="position: relative; height: 5600px; padding-top: 76px; box-sizing: border-box">
+<div data-stage style="position: sticky; top: 76px; height: calc(min(100vh, 1076px) - 76px); min-height: 520px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none">
+<canvas data-world aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 120% 90% at 50% 50%, rgba(1,8,10,0) 55%, rgba(1,8,10,0.75) 100%)"></div>
+<div class="e-scrim" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"></div>
+
+<div class="e-ph e-intro" style="position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(50px, 6vh, 64px); max-width: 600px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; pointer-events: none; opacity: {{introOp}}">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.32em; color: #D7F25C">AN AI-NATIVE PROTOCOL IN FIVE PHASES</div>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(64px, 13vw, 200px); letter-spacing: 0.08em; line-height: 0.9; color: #F2F7F6">XIRON</h1>
+<p style="margin: 0; max-width: 480px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; color: #B9C9C7">Artificial intelligence at the core, value on-chain. Scroll to watch one AI core assemble a network of worlds.</p>
+</div>
+
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="5">
+<div class="e-ph" style="position: absolute; left: clamp(20px, 6vw, 96px); bottom: clamp(50px, 6vh, 64px); max-width: 560px; display: flex; flex-direction: column; gap: 18px; pointer-events: none; opacity: {{ph.op}}; transform: {{ph.tf}}">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D7F25C"><span>PHASE {{ph.num}}</span><span style="width: 40px; height: 1px; background: rgba(215,242,92,0.6)"></span><span style="color: #8FA5A3">{{ph.sym}}</span></div>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.035em; color: #F2F7F6">{{ph.name}}</h2>
+<div style="font-size: clamp(20px, 2vw, 28px); line-height: 1.25; color: #D7F25C">{{ph.line}}</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #B9C9C7">{{ph.body}}</p>
+</div>
+</sc-for>
+
+<nav class="e-side" aria-label="Phases" style="position: absolute; right: clamp(20px, 3vw, 48px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 5">
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="5">
+<button type="button" onClick="{{ph.go}}" aria-label="Go to phase {{ph.num}}, {{ph.name}}" style="display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: {{ph.navCol}}"><span>{{ph.num}} · {{ph.short}}</span><span class="e-dot" style="display: block; height: 2px; width: {{ph.navW}}; background: {{ph.navCol}}"></span></button>
+</sc-for>
+</nav>
+
+<div style="position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 20px; display: flex; align-items: center; gap: 20px; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8FA5A3">
+<span style="font-variant-numeric: tabular-nums">{{phaseLabel}}</span>
+<div style="flex: 1; height: 1px; background: #12292B"><div data-bar style="height: 1px; width: 0%; background: #D7F25C"></div></div>
+<span>{{holdLabel}}</span>
+</div>
+
+<div class="e-bob" style="position: absolute; right: clamp(20px, 6vw, 96px); bottom: 44px; text-align: right; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; color: #8FA5A3; opacity: {{introOp}}; animation: e-bob 2.4s ease-in-out infinite">SCROLL ↓</div>
+</div>
+</div>
+
+<section id="protocol" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(32px, 5vw, 64px)">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§01</span> &nbsp;THE PROTOCOL · n = 5</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">Five engines.<br><span style="color: #D7F25C">One core.</span></h2><p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.7; color: #B9C9C7">Select a vertical to bring it into focus. Every engine orbits the same AI intelligence layer and settles on BNB Smart Chain.</p><div role="tablist" style="display: flex; flex-direction: column; border-top: 1px solid #0F2326">
+<sc-for list="{{verts}}" as="it" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" class="x-row" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 14px 16px; border: 0; border-bottom: 1px solid #0F2326; background: {{it.bg}}; text-align: left; cursor: pointer; font-family: inherit; color: inherit"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{it.symCol}}">{{it.sym}}</span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 18px; font-weight: 500; color: #F2F7F6">{{it.name}}</span><span style="font-size: 13px; line-height: 1.5; color: #8FA5A3">{{it.short}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: {{it.symCol}}">{{it.mark}}</span></button>
+</sc-for></div></div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px"><div style="position: relative; width: 100%; height: clamp(320px, 34vw, 440px); border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(120,220,210,0.08), rgba(1,8,10,0) 70%)"><canvas data-s3d="orbit" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><div aria-live="polite" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #1A3537; border-radius: 18px; background: linear-gradient(160deg, rgba(215,242,92,0.06), rgba(3,20,23,0.9) 55%)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-size: 22px; font-weight: 500; color: #F2F7F6">{{vsel.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D7F25C">{{vsel.tag}}</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #B9C9C7">{{vsel.desc}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{vsel.items}}" as="b" hint-placeholder-count="5"><span style="padding: 8px 13px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">{{b}}</span></sc-for></div>
+<div><a class="x-btn" href="docs.html#verticals" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 15px; font-weight: 500">Read in Docs <span class="x-arr">→</span></a></div></div></div>
+</div></div></section>
+<section id="app" style="position: relative; border-top: 1px solid #0F2326; background: #020b0d"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§02</span> &nbsp;XIRON NEXUS · THE APP</div><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px"><div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-weight: 500; font-size: clamp(30px, 4vw, 52px); letter-spacing: -0.035em; line-height: 1.05; color: #F2F7F6">One app for your vault, <span style="color: #D7F25C">the treasury and your voice.</span></h2><p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.65; color: #9FB3B1">The XIRON member app on BNB Smart Chain. Non-custodial: it never holds your keys.</p></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="app/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #D7F25C; color: #08180a; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Launch NEXUS →</a><a class="x-btn" href="docs.html#app" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 15px; white-space: nowrap">How it works</a></div></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px"><div style="box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #14302F; border-radius: 16px; background: #031417"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #D7F25C">HOME</span><span style="font-size: 14px; color: #C9D6D4">Overview</span></div><div style="box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #14302F; border-radius: 16px; background: #031417"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #D7F25C">VAULT</span><span style="font-size: 14px; color: #C9D6D4">Buy · Send · Swap</span></div><div style="box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid rgba(215,242,92,0.55); border-radius: 16px; background: rgba(215,242,92,0.06)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #D7F25C">PAY</span><span style="font-size: 14px; color: #C9D6D4">QR & online pay</span></div><div style="box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #14302F; border-radius: 16px; background: #031417"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #D7F25C">TREASURY</span><span style="font-size: 14px; color: #C9D6D4">Read-only, live</span></div><div style="box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #14302F; border-radius: 16px; background: #031417"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #D7F25C">DAO</span><span style="font-size: 14px; color: #C9D6D4">Signed opinions</span></div></div></div></section>
+<section id="architecture" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-wrap: wrap-reverse; align-items: flex-start; gap: clamp(32px, 5vw, 64px)">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px"><div style="position: relative; width: 100%; height: clamp(320px, 34vw, 440px); border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(120,220,210,0.08), rgba(1,8,10,0) 70%)"><canvas data-s3d="stack" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><div aria-live="polite" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #1A3537; border-radius: 18px; background: linear-gradient(160deg, rgba(215,242,92,0.06), rgba(3,20,23,0.9) 55%)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-size: 22px; font-weight: 500; color: #F2F7F6">{{lsel.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D7F25C">{{lsel.tag}}</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #B9C9C7">{{lsel.desc}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{lsel.items}}" as="b" hint-placeholder-count="5"><span style="padding: 8px 13px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">{{b}}</span></sc-for></div>
+<div><a class="x-btn" href="docs.html#value" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 15px; font-weight: 500">Read in Docs <span class="x-arr">→</span></a></div></div></div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§03</span> &nbsp;ARCHITECTURE · L₀ → L₃</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">Four layers.<br><span style="color: #D7F25C">One state.</span></h2><p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.7; color: #B9C9C7">Tap a layer to inspect it. Application logic resolves into verticals, verticals into the core, and every state transition is finalized on-chain.</p><div role="tablist" style="display: flex; flex-direction: column; border-top: 1px solid #0F2326">
+<sc-for list="{{layers}}" as="it" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" class="x-row" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 14px 16px; border: 0; border-bottom: 1px solid #0F2326; background: {{it.bg}}; text-align: left; cursor: pointer; font-family: inherit; color: inherit"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{it.symCol}}">{{it.sym}}</span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 18px; font-weight: 500; color: #F2F7F6">{{it.name}}</span><span style="font-size: 13px; line-height: 1.5; color: #8FA5A3">{{it.short}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: {{it.symCol}}">{{it.mark}}</span></button>
+</sc-for></div></div>
+</div></div></section>
+<section id="flywheel" style="position: relative; border-top: 1px solid #0F2326; background: #01080a; background-image: radial-gradient(ellipse 50% 60% at 50% 60%, rgba(215,242,92,0.06), rgba(1,8,10,0) 70%)"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§04</span> &nbsp;DYNAMICS · ∮ CLOSED LOOP</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">A closed loop.<br><span style="color: #D7F25C">Every output, an input.</span></h2><p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 1.7; color: #B9C9C7">AI models inform the treasury. The treasury underwrites tokenization. Tokenized assets generate data that retrains the models.</p><div style="width: 100%; margin-top: 24px"><svg viewBox="-40 0 580 500" width="100%" role="img" aria-label="Flywheel: Acquire, Analyze, Tokenize, Revenue, Reinvest, Expand" style="display: block; max-width: 620px; margin: 0 auto; overflow: visible">
+<circle cx="250" cy="250" r="170" fill="none" stroke="#12292B" stroke-width="1"/>
+<g class="f-spin"><circle cx="250" cy="250" r="170" fill="none" stroke="#D7F25C" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="120 948"/><circle cx="250" cy="80" r="6" fill="#D7F25C"/></g>
+<g class="f-spin2"><circle cx="250" cy="250" r="130" fill="none" stroke="#78DCD2" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 10"/></g>
+<circle cx="250.0" cy="80.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="250.0" y="85.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">01</text><text x="250.0" y="27.0" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Acquire</text><circle cx="397.2" cy="165.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="397.2" y="170.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">02</text><text x="447.5" y="141.0" text-anchor="start" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Analyze</text><circle cx="397.2" cy="335.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="397.2" y="340.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">03</text><text x="447.5" y="369.0" text-anchor="start" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Tokenize</text><circle cx="250.0" cy="420.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="250.0" y="425.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">04</text><text x="250.0" y="483.0" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Revenue</text><circle cx="102.8" cy="335.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="102.8" y="340.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">05</text><text x="52.5" y="369.0" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Reinvest</text><circle cx="102.8" cy="165.0" r="22" fill="#031417" stroke="#D7F25C" stroke-width="1.5"/><text x="102.8" y="170.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#D7F25C">06</text><text x="52.5" y="141.0" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="17" fill="#E6EEEC">Expand</text>
+<circle cx="250" cy="250" r="78" fill="#031417" stroke="#1A3537"/>
+<text x="250" y="244" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="500" fill="#F2F7F6">∮ XIRON</text>
+<text x="250" y="270" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#8FA5A3">CLOSED LOOP</text>
+</svg></div></div></div></section>
+<section id="value" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"><div style="display: flex; flex-direction: column; gap: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§05</span> &nbsp;VALUE · Σ vᵢ</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">Five sources of value.<br><span style="color: #D7F25C">One balance sheet.</span></h2></div><p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.7; color: #B9C9C7">XIRON pursues a diversified value strategy, integrating digital assets, proprietary AI technology, platform expansion and strategic investment.</p></div>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{values}}" as="it" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" class="x-chip" style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid {{it.bd}}; background: {{it.bg}}; color: {{it.fg}}; font-family: inherit; font-size: 15px; cursor: pointer">{{it.name}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px; border: 1px solid #1A3537; border-radius: 22px; background: radial-gradient(ellipse 80% 90% at 0% 0%, rgba(215,242,92,0.12), rgba(3,20,23,0) 60%), #031417; min-height: 260px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D7F25C">{{vval.k}} / 05</span>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: clamp(30px, 3.4vw, 44px); font-weight: 500; letter-spacing: -0.03em; color: #F2F7F6">{{vval.name}}</span><span style="font-size: 17px; line-height: 1.6; color: #B9C9C7">{{vval.desc}}</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 32px; border: 1px solid #1A3537; border-radius: 22px; background: #031417">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #6F8583">HOW IT COMPOUNDS INTO THE SYSTEM</span>
+<sc-for list="{{vval.items}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid #0F2326; font-size: 15px; line-height: 1.55; color: #C9D6D4"><span style="color: #D7F25C">→</span><span>{{b}}</span></div></sc-for>
+<div style="margin-top: 8px"><a class="x-btn" href="docs.html#value" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 15px; font-weight: 500">Value creation in Docs <span class="x-arr">→</span></a></div></div>
+</div></div></div></section>
+<section id="token" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 72px)"><div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§06</span> &nbsp;TOKEN · BEP-20</div><div style="font-weight: 500; font-size: clamp(96px, 12vw, 168px); letter-spacing: -0.05em; line-height: 0.9; color: #D7F25C; text-shadow: 0 0 60px rgba(215,242,92,0.25)">10B</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #8FA5A3">MAXIMUM SUPPLY · 1 × 10¹⁰ XIRON · BNB SMART CHAIN</div><p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.7; color: #B9C9C7">XIRON is a BEP-20 token issued on BNB Smart Chain with a fixed supply. Its functions arrive progressively, subject to development, security review and regulation.</p><a href="https://bscscan.com/token/0x50a01ae1a135857af0a2565e4b63e8474aba44d8" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; padding: 10px 14px; border: 1px solid #1A3537; border-radius: 12px; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #C9D6D4; flex-wrap: wrap; max-width: 100%; box-sizing: border-box"><span style="color: #D7F25C; white-space: nowrap">CONTRACT</span><span style="white-space: nowrap; font-size: min(12px, 2.85vw); letter-spacing: 0.02em">0x50a01ae1a135857af0a2565e4b63e8474aba44d8 ↗</span></a><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 14px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">Ecosystem access</span><span style="padding: 9px 14px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">AI &amp; service payments</span><span style="padding: 9px 14px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">Contribution rewards</span><span style="padding: 9px 14px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">Partnership programs</span><span style="padding: 9px 14px; border: 1px solid #1A3537; border-radius: 999px; font-size: 13px; color: #C9D6D4">Non-binding governance</span></div><div><a href="docs.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #D7F25C; color: #08180a; text-decoration: none; font-weight: 600; font-size: 16px">Read the docs →</a></div></div><div style="flex: 1 1 440px; min-width: 0"><div style="position: relative; width: 100%; height: clamp(360px, 40vw, 520px); border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(120,220,210,0.08), rgba(1,8,10,0) 70%)"><canvas data-s3d="coin" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div></div></div></div></section>
+<section id="roadmap" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-direction: column; gap: 40px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§07</span> &nbsp;TRAJECTORY · t₁ → t₇</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">Seven state transitions.<br><span style="color: #D7F25C">From genesis to global.</span></h2>
+<div style="position: relative"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: linear-gradient(90deg, #D7F25C 0%, #2E4A4D 18%, #12292B 100%)"></div>
+<div role="tablist" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px">
+<sc-for list="{{road}}" as="it" hint-placeholder-count="7"><button type="button" role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 96px; padding: 16px 0 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: inherit; color: inherit"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{it.dot}}; border: 2px solid {{it.ring}}; box-shadow: {{it.glow}}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{it.wc}}">{{it.when}}</span><span style="font-size: 15px; font-weight: 500; color: {{it.tc}}">{{it.title}}</span></button></sc-for>
+</div></div>
+<div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 28px; border: 1px solid #1A3537; border-radius: 22px; background: linear-gradient(160deg, rgba(215,242,92,0.06), rgba(3,20,23,0.95) 50%)">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D7F25C">{{rsel.when}} · {{rsel.k}} / 07</span><span style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em; color: #F2F7F6">{{rsel.title}}</span><span style="font-size: 15px; line-height: 1.6; color: #9FB3B1">{{rsel.note}}</span></div>
+<div style="display: flex; flex-direction: column"><sc-for list="{{rsel.items}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid #0F2326; font-size: 15px; color: #C9D6D4"><span style="color: #D7F25C">✓</span><span>{{b}}</span></div></sc-for>
+<div style="display: flex; gap: 10px; margin-top: 16px"><button type="button" onClick="{{roadPrev}}" aria-label="Previous milestone" class="x-nav" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4A4D; background: none; color: #E6EEEC; font-size: 18px; cursor: pointer">←</button><button type="button" onClick="{{roadNext}}" aria-label="Next milestone" class="x-nav" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E4A4D; background: none; color: #E6EEEC; font-size: 18px; cursor: pointer">→</button></div></div>
+</div></div></div></section>
+<section id="faq" style="position: relative; border-top: 1px solid #0F2326; background: #01080a"><div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 48px); box-sizing: border-box"><div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px)">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #8FA5A3"><span style="color: #D7F25C">§08</span> &nbsp;FAQ · ?</div><h2 style="margin: 0; font-weight: 500; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; color: #F2F7F6">Questions,<br><span style="color: #D7F25C">answered plainly.</span></h2><p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.7; color: #B9C9C7">The short version of what the whitepaper says. For the full specification, read the docs.</p><div><a class="x-btn" href="docs.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(215,242,92,0.5); color: #D7F25C; text-decoration: none; font-size: 15px; font-weight: 500">Open the docs <span class="x-arr">→</span></a></div></div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #12292B">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="8"><div style="border-bottom: 1px solid #12292B">
+<button type="button" aria-expanded="{{q.open}}" onClick="{{q.toggle}}" class="x-q" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 68px; padding: 18px 4px; border: 0; background: none; cursor: pointer; text-align: left; font-family: inherit; font-size: clamp(17px, 1.6vw, 20px); color: #F2F7F6"><span>{{q.q}}</span><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid {{q.bd}}; display: flex; align-items: center; justify-content: center; color: #D7F25C; font-size: 18px">{{q.sign}}</span></button>
+<sc-if value="{{q.isOpen}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 0 56px 22px 4px; font-size: 16px; line-height: 1.75; color: #B9C9C7">{{q.a}}</p></sc-if>
+</div></sc-for>
+</div></div></div></section>
+<section style="position: relative; overflow: hidden; border-top: 1px solid #0F2326; background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(215,242,92,0.12), rgba(1,8,10,0) 60%), #01080a">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(120,220,210,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,220,210,0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 30%, transparent 75%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(100px, 12vw, 170px) clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(48px, 7.5vw, 112px); line-height: 0.98; letter-spacing: -0.045em; color: #F2F7F6">Infinite intelligence.<br><span style="color: #D7F25C; text-shadow: 0 0 40px rgba(215,242,92,0.35)">Solid value.</span></h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #B9C9C7">Building the next generation of AI-driven digital intelligence, finalized on BNB Smart Chain.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a href="docs.html" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: #D7F25C; color: #08180a; text-decoration: none; font-weight: 600; font-size: 16px">Read the docs →</a><a href="#top" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; border: 1px solid #2E4A4D; color: #E6EEEC; text-decoration: none; font-size: 16px">Replay the phases ↑</a></div>
+</div></section>
+<footer id="contact" style="border-top: 1px solid #12292B; background: #050b0c">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 110px) clamp(20px, 4vw, 48px) 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px)">
+<div class="e-nav" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 48px 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #6F8583">ECOSYSTEM</div><div style="display: flex; flex-direction: column"><a href="#protocol" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Digital Asset Treasury</a><a href="#protocol" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">AI Infrastructure</a><a href="#protocol" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Blockchain &amp; RWA</a><a href="#protocol" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Strategic Investments</a><a href="#protocol" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Enterprise AI</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #6F8583">PROTOCOL</div><div style="display: flex; flex-direction: column"><a href="#architecture" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Architecture</a><a href="#flywheel" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Flywheel</a><a href="#token" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Token</a><a href="#roadmap" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Roadmap</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #6F8583">RESOURCES</div><div style="display: flex; flex-direction: column"><a href="docs.html" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Docs</a><a href="app/" target="_blank" rel="noopener" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">XIRON NEXUS App</a><a href="docs.html" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Whitepaper V3.0</a><a href="docs.html#disclaimer" style="display: block; padding: 4px 0; font-size: clamp(18px, 1.6vw, 22px); color: #E6EEEC; text-decoration: none">Disclaimer</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #6F8583">COMMUNITY</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="soc {{socCls0}}" onClick="{{soc0}}" aria-label="X" title="X" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 12px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button><button type="button" class="soc {{socCls1}}" onClick="{{soc1}}" aria-label="Telegram" title="Telegram" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 12px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></button><button type="button" class="soc {{socCls2}}" onClick="{{soc2}}" aria-label="Discord" title="Discord" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 12px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></button><button type="button" class="soc {{socCls3}}" onClick="{{soc3}}" aria-label="LinkedIn" title="LinkedIn" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 12px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></button><button type="button" class="soc {{socCls4}}" onClick="{{soc4}}" aria-label="YouTube" title="YouTube" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 12px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></button></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; padding-top: 40px; border-top: 1px solid #12292B">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 420px"><div style="display: flex; align-items: center; gap: 12px"><svg viewBox="30 26 644 192" aria-hidden="true" style="display: block; overflow: visible; height: 40px; width: auto"><defs><linearGradient id="crB63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.34" stop-color="#D6DADD"/><stop offset="0.5" stop-color="#7E858C"/><stop offset="0.6" stop-color="#F1F3F4"/><stop offset="1" stop-color="#9BA2A8"/></linearGradient><linearGradient id="lmB63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FFC2"/><stop offset="0.4" stop-color="#CDF24A"/><stop offset="0.52" stop-color="#6E8E14"/><stop offset="0.66" stop-color="#D4F45A"/><stop offset="1" stop-color="#9CC21E"/></linearGradient><linearGradient id="lbB63" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8DB51A"/><stop offset="0.6" stop-color="#CDF24A"/><stop offset="1" stop-color="#F6FFD0"/></linearGradient></defs><polygon points="40,64 96,64 196,214 140,214" fill="url(#lmB63)"/><path d="M34,214 C104,146 190,70 318,30 C214,84 142,150 96,214 Z" fill="url(#lbB63)"/><path transform="translate(18 0)" d="M212.0 206.0V106.63H236.04V206.0ZM347.04 206.0 311.11 171.00H342.94L372.72 199.75V206.0ZM251.46 206.0V106.77H348.56Q355.21 106.77 360.75 109.46Q366.29 112.15 369.64 116.70Q372.99 121.25 372.99 126.62V152.80Q372.99 158.18 369.64 162.73Q366.29 167.28 360.75 169.96Q355.21 172.65 348.56 172.65L275.76 172.77V206.0ZM276.74 152.64H347.41Q347.82 152.64 348.10 152.42Q348.39 152.19 348.39 151.86V127.45Q348.39 127.12 348.10 126.88Q347.82 126.65 347.41 126.65H276.74Q276.34 126.65 276.05 126.88Q275.76 127.12 275.76 127.45V151.86Q275.76 152.19 276.05 152.42Q276.34 152.64 276.74 152.64ZM414.65 206.0Q408.00 206.0 402.46 203.32Q396.92 200.64 393.65 196.11Q390.37 191.58 390.37 186.15V126.48Q390.37 121.05 393.65 116.52Q396.92 111.99 402.46 109.31Q408.00 106.63 414.65 106.63H487.62Q494.22 106.63 499.71 109.31Q505.21 111.99 508.55 116.52Q511.90 121.05 511.90 126.48V186.15Q511.90 191.58 508.55 196.11Q505.21 200.64 499.71 203.32Q494.22 206.0 487.62 206.0ZM415.66 186.01H486.33Q486.73 186.01 487.02 185.77Q487.31 185.53 487.31 185.21V127.42Q487.31 127.10 487.02 126.86Q486.73 126.62 486.33 126.62H415.66Q415.25 126.62 414.97 126.86Q414.68 127.10 414.68 127.42V185.21Q414.68 185.53 414.97 185.77Q415.25 186.01 415.66 186.01ZM530.47 206.0V106.63H556.24L627.40 175.91V106.63H652.0V206.0H626.22L554.77 136.48V206.0Z" fill="url(#crB63)"/></svg></div><span style="font-size: 14px; color: #8FA5A3">Infinite Intelligence. Solid Value.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.7; color: #5E7472">43rd Floor, Tower 2000, Oceania Business Plaza, Punta Colón, Punta Pacífica, Panama City, Republic of Panama</span></div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #6F8583"><strong style="color: #9FB3B1">Token disclosure.</strong> This site describes a draft plan. Nothing here is an offer to sell or a solicitation to buy any token or security, and there is no guarantee of value, price or returns. Roadmap items are plans and may change.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #5E7472"><span>© 2026 XIRON AI</span><span>WWW.XIRON.IO</span></div>
+</div>
+</footer>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13900}}'>
+class Component extends DCLogic {
+  get PH() { if (!this._ph) { this._ph = [
+      { num: '01', short: 'GENESIS', sym: 't₀ · seed', name: 'Genesis', line: 'Every system begins as a sealed core.', body: 'A single nucleus of machine intelligence, encased in iron and bound by orbit. Every model, signal and decision XIRON makes is already encoded here.' },
+      { num: '02', short: 'IGNITION', sym: 'X × IRON', name: 'Ignition', line: 'The shell breaks. Light escapes.', body: 'Exponential possibility fuses with invariant strength. From the fragments of the shell, the mark is forged: four shards around one core.' },
+      { num: '03', short: 'INTELLIGENCE', sym: 'f(data) → decision', name: 'Intelligence', line: 'An AI mind beneath every decision.', body: 'Machine-learning inference over markets, on-chain data and enterprise signals. The shared AI layer every vertical thinks with, learning from every block.' },
+      { num: '04', short: 'VALUE', sym: 'Σ wᵢ · Aᵢ(t)', name: 'Value', line: 'Five engines held in orbit.', body: 'Digital asset treasury, AI infrastructure, blockchain and real-world assets, strategic investments, enterprise AI. One core keeps them in balance.' },
+      { num: '05', short: 'NETWORK', sym: 'n → ∞', name: 'Network', line: 'One system. Every world.', body: 'AI-driven and finalized on BNB Smart Chain, extending across markets, industries and borders. Infinite intelligence. Solid value.' }
+    ]; } return this._ph; }
+  get XD() {
+    if (this._xd) return this._xd;
+    this._xd = {
+      verts: [
+        { sym: 'τ', name: 'Digital Asset Treasury', short: 'The flagship reserve, read by AI.', tag: '3.1 · FLAGSHIP', desc: 'A diversified digital asset treasury built through the strategic acquisition, allocation and management of digital assets, read continuously by AI market intelligence.', items: ['Strategic accumulation', 'Portfolio diversification', 'AI-driven market intelligence', 'Risk management', 'Long-term treasury development'] },
+        { sym: 'ι', name: 'AI Infrastructure', short: 'Compute and models for decisions.', tag: '3.2', desc: 'Scalable artificial intelligence infrastructure designed to support enterprise transformation and data-driven decision-making.', items: ['AI solutions', 'Advanced data analytics', 'Global market intelligence', 'Enterprise AI integration', 'Intelligent process automation'] },
+        { sym: 'ρ', name: 'Blockchain & RWA', short: 'Real-world value, on-chain.', tag: '3.3', desc: 'Blockchain infrastructure connecting digital technology with traditional assets and emerging financial ecosystems.', items: ['Blockchain infrastructure', 'Real-world asset tokenization', 'Digital asset verification', 'DeFi research', 'Smart contract applications'] },
+        { sym: 'κ', name: 'Strategic Investments', short: 'Equity, IP and M&A.', tag: '3.4', desc: 'Strategic investment and acquisition across emerging technology sectors to strengthen the portfolio and expand capability.', items: ['Strategic equity', 'IP acquisition', 'Technology partnerships', 'Mergers & acquisitions', 'Global business development'] },
+        { sym: 'ε', name: 'Enterprise AI', short: 'Analytics inside institutions.', tag: '3.5', desc: 'Enterprise AI and industry-specific analytics that help organizations transform operations and decide with data.', items: ['Enterprise AI solutions', 'Industry-specific analytics', 'Model deployment & integration', 'Predictive forecasting', 'Industry partnerships'] }
+      ],
+      layers: [
+        { sym: 'L3', name: 'Applications', short: 'Where institutions meet XIRON.', tag: 'APPLICATION LAYER', desc: 'Enterprise-facing products built on the verticals: web-based intelligence services first, then enterprise solutions and licensing.', items: ['Intelligence services', 'Predictive analytics', 'Process automation', 'Software licensing'] },
+        { sym: 'L2', name: 'Verticals', short: 'Five engines, one interface.', tag: 'VERTICAL LAYER', desc: 'Treasury, AI infrastructure, blockchain & RWA, strategic investments and enterprise AI, each exposing its state to the same core.', items: ['Treasury', 'AI infrastructure', 'Blockchain & RWA', 'Investments', 'Enterprise AI'] },
+        { sym: 'L1', name: 'XIRON AI Core', short: 'f(data) → decision.', tag: 'AI INTELLIGENCE LAYER', desc: 'A shared AI inference layer: machine-learning models that read markets, on-chain data and enterprise signals, and score every allocation before it moves.', items: ['Machine learning', 'Shared inference', 'Market intelligence', 'Risk scoring', 'Data analytics'] },
+        { sym: 'L0', name: 'Settlement', short: 'BNB Smart Chain · BEP-20.', tag: 'SETTLEMENT LAYER', desc: 'Every state transition is finalized on BNB Smart Chain as public, verifiable state under the BEP-20 standard.', items: ['BNB Smart Chain', 'BEP-20', 'Chain ID 56', 'Public verifiability'] }
+      ],
+      values: [
+        { name: 'Treasury value', desc: 'Digital asset portfolios and financial assets.', items: ['Diversified reserve across digital assets', 'AI-informed allocation and risk management', 'Transparent treasury management'] },
+        { name: 'Technology value', desc: 'AI technologies and intellectual property.', items: ['Proprietary models and analytics', 'Intellectual property acquisition', 'Licensing to enterprises'] },
+        { name: 'Platform value', desc: 'Digital infrastructure and commercial services.', items: ['Web-based intelligence services', 'Blockchain-based infrastructure', 'Ecosystem participation via XIRON'] },
+        { name: 'Investment value', desc: 'Strategic investments and equity holdings.', items: ['Equity in emerging technology', 'Mergers & acquisitions', 'Portfolio strengthening'] },
+        { name: 'Strategic value', desc: 'Partnerships and acquisition opportunities.', items: ['Global technology partnerships', 'Industry alliances', 'International business development'] }
+      ],
+      road: [
+        { when: '2027 · Q1', title: 'Project foundation', note: 'Genesis of the company and its public materials.', items: ['Corporate and project establishment', 'Official website launch', 'Whitepaper publication', 'Ecosystem framework development'] },
+        { when: '2027 · Q2', title: 'AI intelligence', note: 'The first intelligence services come online.', items: ['AI intelligence service development', 'Market research and data analytics', 'Community development'] },
+        { when: '2027 · Q3', title: 'Digital asset treasury', note: 'The treasury strategy is defined.', items: ['Treasury strategy development', 'Token deployment assessment', 'Ecosystem expansion'] },
+        { when: '2027 · Q4', title: 'Strategic development', note: 'Partnerships and the first annual report.', items: ['Global partnership development', 'Strategic investment opportunities', 'Annual ecosystem report'] },
+        { when: '2028 · H1', title: 'Technology expansion', note: 'Enterprise AI moves into industry.', items: ['Enterprise AI development', 'Industry-specific data analytics', 'Cross-industry technology integration'] },
+        { when: '2028 · H2', title: 'Strategic expansion', note: 'Real-world assets and infrastructure.', items: ['Real-world asset research', 'Blockchain infrastructure development', 'Strategic investment opportunities'] },
+        { when: '2029', title: 'Global ecosystem', note: 'One network across markets and borders.', items: ['International business development', 'Digital asset portfolio development', 'Technology commercialization', 'Global ecosystem integration'] }
+      ],
+      faqs: [
+        { q: 'What is XIRON?', a: 'XIRON is a proposed BEP-20 token for the XIRON AI ecosystem, which combines a digital asset treasury, AI infrastructure, blockchain and real-world assets, strategic investments and enterprise AI.' },
+        { q: 'What role does AI play in XIRON?', a: 'AI is the core layer of the ecosystem. Machine-learning models are planned to support market intelligence, treasury risk analysis, on-chain analytics and enterprise services. They inform human decisions and do not guarantee outcomes.' },
+        { q: 'Which blockchain does XIRON use?', a: 'BNB Smart Chain, under the BEP-20 token standard.' },
+        { q: 'What is the maximum supply?', a: '10,000,000,000 XIRON. Final distribution, vesting schedules and circulating supply will be disclosed before issuance.' },
+        { q: 'Does holding XIRON mean owning part of the company?', a: 'No. XIRON does not represent equity in XIRON AI or any claim on its treasury assets.' },
+        { q: 'When will token functions be available?', a: 'Progressively, subject to technical development, security assessments and applicable regulatory requirements.' },
+        { q: 'How is the treasury governed?', a: 'Through transparent treasury management, responsible token distribution, strategic risk management, corporate governance and regulatory and compliance reviews.' },
+        { q: 'Where is XIRON AI based?', a: 'The proposed issuer is XIRON AI, S.A., in the Republic of Panama.' }
+      ]
+    };
+    return this._xd;
+  }
+  st() { return Object.assign({ loaded: false, phase: -1, alt: false, vault: 'idle', sv: 0, sl: 2, svl: 0, sr: 0, fq: 0, blk: false, pct: 0 }, this.state || {}); }
+  unlock(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const st = this.st(); if (st.vault === 'opening' || st.vault === 'open') return;
+    const inp = document.querySelector('[data-key]'); const v = ((inp && inp.value) || '').trim().toLowerCase();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(this._ld); clearTimeout(this._ld2);
+    if (v === 'xiron') {
+      if (inp) inp.blur();
+      this.setState({ vault: 'opening' });
+      try { sessionStorage.setItem('xiron-vault', '1'); } catch (er) {}
+      clearInterval(this._pt);
+      const finish = () => { this.setState({ loaded: true, vault: 'open' }); setTimeout(() => { if (this._stopV) { this._stopV(); this._stopV = null; } }, 800); };
+      if (reduce) { this.setState({ blk: true, pct: 100 }); this._ld = setTimeout(finish, 300); }
+      else {
+        this._ld = setTimeout(() => this.setState({ blk: true, pct: 0 }), 800);
+        this._ld2 = setTimeout(() => { const t0 = performance.now(); this._pt = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / 1000), e = 1 - Math.pow(1 - k, 2.2); this.setState({ pct: Math.round(e * 100) }); if (k >= 1) { clearInterval(this._pt); this._ld = setTimeout(finish, 220); } }, 30); }, 1150);
+      }
+    } else {
+      this.setState({ vault: 'error' });
+      if (inp) { inp.value = ''; inp.focus(); } this.setState({ kl: 0 });
+      this._ld = setTimeout(() => { if (this.st().vault === 'error') this.setState({ vault: 'idle' }); }, 1600);
+    }
+  }
+  componentDidMount() {
+    this.P = 0;
+    const wrap = document.querySelector('[data-wrap]'), stage = document.querySelector('[data-stage]'), cv = document.querySelector('[data-world]'), bar = document.querySelector('[data-bar]');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._wrap = wrap;
+    const readP = () => { if (!wrap) return 0; const r = wrap.getBoundingClientRect(), span = wrap.offsetHeight - window.innerHeight; return Math.min(1, Math.max(0, -r.top / Math.max(1, span))); };
+    let stop = null;
+    try { stop = this.startWorld(cv, () => ({ p: this.P, alt: this.st().alt })); } catch (e) { stop = null; }
+    if (!stop) stop = this.start2D(cv, () => ({ p: this.P, alt: this.st().alt }));
+    this._stop = stop;
+    const tick = () => {
+      this._raf = requestAnimationFrame(tick);
+      const p = readP(); this.P = p;
+      if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+      const ph = p < 0.045 ? -1 : Math.min(4, Math.floor((p - 0.045) / 0.955 * 5 + 0.0001));
+      if (ph !== this.st().phase) this.setState({ phase: ph });
+    };
+    this._raf = requestAnimationFrame(tick);
+    this._s3 = []; document.querySelectorAll('[data-s3d]').forEach((c) => { try { const r = this.sec3D(c, c.getAttribute('data-s3d'), () => this.st().sv); if (r) this._s3.push(r); } catch (e) {} });
+    this._vpad = (x, y, u) => { const p = document.querySelector('.v-pad'); if (!p || !this.st().v3d) return; p.style.left = x.toFixed(1) + 'px'; p.style.top = y.toFixed(1) + 'px'; p.style.width = Math.max(220, Math.min(340, u * 2.35)).toFixed(0) + 'px'; };
+    this._vhub = (x, y, r) => { const b = document.querySelector('[data-vhub]'); if (!b) return; const d = Math.max(44, r * 2.4); b.style.width = b.style.height = d.toFixed(0) + 'px'; b.style.left = (x - d / 2).toFixed(1) + 'px'; b.style.top = (y - d / 2).toFixed(1) + 'px'; };
+    this._vmail = (y, H) => { const m = document.querySelector('[data-vmail]'); if (!m) return; const c = Math.min(H - 24, (y < H - 30 ? (y + H) / 2 : H - 32) + 14); m.style.bottom = 'auto'; m.style.top = (c - 22).toFixed(1) + 'px'; };
+    this._vtop = (y, h, x) => { const l = document.querySelector('[data-vlogo]'); if (!l) return; const hh = Math.max(12, h); l.style.height = hh.toFixed(1) + 'px'; l.style.top = (y - hh / 2 - Math.max(3, hh * 0.08)).toFixed(1) + 'px'; l.style.left = x.toFixed(1) + 'px'; l.style.padding = '0'; l.style.transform = 'translateX(-50%)'; const lh = Math.min(56, Math.max(14, hh * 0.62)); l.style.setProperty('--ls', (lh / 40).toFixed(3)); };
+    // vault
+    let seen = false; try { seen = !!(window.sessionStorage && sessionStorage.getItem('xiron-vault') === '1'); } catch (e) {}
+    try { const vc = document.querySelector('[data-vault]'); const stopV = (vc && !seen) ? this.startVault(vc, () => this.st().vault) : null; if (stopV) { this._stopV = stopV; this.setState({ v3d: true }); } } catch (e) {}
+    try { if (window.sessionStorage && sessionStorage.getItem('xiron-vault') === '1') this.setState({ loaded: true, vault: 'open' }); } catch (e) {}
+    // long press
+    let hold = 0, sx = 0, sy = 0;
+    const down = (e) => { sx = e.clientX; sy = e.clientY; clearTimeout(hold); hold = setTimeout(() => this.setState({ alt: !this.st().alt }), 650); };
+    const move = (e) => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(hold); };
+    const up = () => clearTimeout(hold);
+    if (stage) { stage.addEventListener('pointerdown', down); stage.addEventListener('pointermove', move); stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('pointerleave', up); }
+    this._unhold = () => { if (stage) { stage.removeEventListener('pointerdown', down); stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerup', up); stage.removeEventListener('pointercancel', up); stage.removeEventListener('pointerleave', up); } clearTimeout(hold); };
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this._raf); clearTimeout(this._ld); clearTimeout(this._ld2); clearInterval(this._pt);
+    if (this._stop) this._stop();
+    if (this._stopV) this._stopV();
+    (this._s3 || []).forEach((f) => f());
+    if (this._unhold) this._unhold();
+  }
+  goPhase(i) {
+    const w = this._wrap; if (!w) return;
+    const span = w.offsetHeight - window.innerHeight;
+    const top = w.getBoundingClientRect().top + window.scrollY + span * (0.045 + (i + 0.55) / 5 * 0.955);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  start2D(cv, read) {
+    const ctx = cv.getContext('2d'); if (!ctx) return () => {};
+    const stars = []; for (let i = 0; i < 220; i++) stars.push([Math.random(), Math.random(), Math.random() * 1.2 + 0.2]);
+    let raf = 0;
+    const draw = (now) => {
+      raf = requestAnimationFrame(draw);
+      const r = read(), t = now / 1000, dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#01080a'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(207,233,230,0.7)'; stars.forEach(([x, y, s]) => { ctx.fillRect(x * W, y * H, s, s); });
+      const col = r.alt ? '255,122,26' : '215,242,92', cx = W / 2, cy = H / 2, m = Math.min(W, H);
+      const rad = m * (0.08 + r.p * 0.1);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad * 4); g.addColorStop(0, 'rgba(' + col + ',0.9)'); g.addColorStop(0.2, 'rgba(' + col + ',0.25)'); g.addColorStop(1, 'rgba(' + col + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rad * 4, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,220,210,0.35)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(cx, cy, m * (0.16 + i * 0.07), m * (0.05 + i * 0.022), 0.15, 0, 6.283); ctx.stroke(); const a = t * (0.4 - i * 0.05) + i; ctx.fillStyle = 'rgba(' + col + ',1)'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * m * (0.16 + i * 0.07), cy + Math.sin(a) * m * (0.05 + i * 0.022), 3, 0, 6.283); ctx.fill(); }
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }
+  startWorld(cv, read) {
+    const THREE = window.THREE;
+    if (!THREE || !THREE.RoomEnvironment) return null;
+    let R;
+    try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+    const small = (window.innerWidth || 1200) < 760;
+    R.setClearColor(0x01080a, 1);
+    R.outputEncoding = THREE.LinearEncoding;
+    R.toneMapping = THREE.NoToneMapping;
+    const S = new THREE.Scene();
+    S.fog = new THREE.FogExp2(0x01080a, 0.011);
+    const pm = new THREE.PMREMGenerator(R);
+    S.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    const cam = new THREE.PerspectiveCamera(small ? 52 : 40, 1, 0.1, 400);
+    const A0 = new THREE.Color(0xD7F25C), A1 = new THREE.Color(0xFF7A1A), TEAL = new THREE.Color(0x78DCD2);
+    const acc = new THREE.Color().copy(A0);
+    const accMats = [];
+    const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.22, 'rgba(255,255,255,0.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+    const add = { blending: THREE.AdditiveBlending, transparent: true, depthWrite: false };
+    const glow = (s, o, accent, col) => { const m = new THREE.SpriteMaterial(Object.assign({ map: tex, color: col || 0xffffff, opacity: o }, add)); if (accent) accMats.push(m); const sp = new THREE.Sprite(m); sp.scale.set(s, s, 1); sp.userData.o = o; return sp; };
+    const lineMat = (o, accent, col) => { const m = new THREE.LineBasicMaterial(Object.assign({ color: col || 0xffffff, opacity: o }, add)); if (accent) accMats.push(m); m.userData = { o }; return m; };
+    const basic = (o, accent, col) => { const m = new THREE.MeshBasicMaterial(Object.assign({ color: col || 0xffffff, opacity: o }, add)); if (accent) accMats.push(m); m.userData = { o }; return m; };
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xbfcdca, metalness: 1, roughness: 0.18, envMapIntensity: 1.1, transparent: true });
+    const ironM = new THREE.MeshStandardMaterial({ color: 0x0b1e21, metalness: 0.95, roughness: 0.35, envMapIntensity: 0.8, transparent: true, side: THREE.DoubleSide });
+    S.add(new THREE.HemisphereLight(0x8fb0ad, 0x020606, 0.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4, 6, 8); S.add(key);
+    const rim = new THREE.PointLight(0xD7F25C, 3, 18, 1.6); S.add(rim);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
+    // stars
+    { const n = small ? 1100 : 2000, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const r = 60 + rnd() * 90, th = rnd() * 6.283, ph = Math.acos(2 * rnd() - 1); pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.7, r * Math.sin(ph) * Math.sin(th)], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); S.add(new THREE.Points(g, new THREE.PointsMaterial(Object.assign({ color: 0xcfe9e6, size: 0.35, map: tex, opacity: 0.8, fog: false }, add)))); }
+    // core
+    const core = new THREE.Group(); S.add(core);
+    const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 3), basic(1, false, 0xf4ffd8)); heart.material.blending = THREE.NormalBlending; core.add(heart);
+    const g1 = glow(3.2, 0.9, true), g2 = glow(9, 0.28, true); core.add(g1); core.add(g2);
+    // shell of iron shards
+    const shell = new THREE.Group(); S.add(shell);
+    const ico = new THREE.IcosahedronGeometry(1.25, 1).toNonIndexed(); const ip = ico.attributes.position;
+    const shards = [];
+    for (let f = 0; f < ip.count; f += 3) {
+      const a = new THREE.Vector3().fromBufferAttribute(ip, f), b = new THREE.Vector3().fromBufferAttribute(ip, f + 1), c = new THREE.Vector3().fromBufferAttribute(ip, f + 2);
+      const cen = a.clone().add(b).add(c).multiplyScalar(1 / 3);
+      const g = new THREE.BufferGeometry().setFromPoints([a.sub(cen).multiplyScalar(0.93), b.sub(cen).multiplyScalar(0.93), c.sub(cen).multiplyScalar(0.93)]); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, ironM); m.position.copy(cen); shell.add(m);
+      shards.push({ m, home: cen.clone(), dir: cen.clone().normalize(), sp: 2.5 + rnd() * 4.5, rx: (rnd() - 0.5) * 6, ry: (rnd() - 0.5) * 6 });
+    }
+    const seams = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.27, 1)), lineMat(0.9, true)); shell.add(seams);
+    // atomic orbits
+    const atoms = new THREE.Group(); S.add(atoms); const electrons = [];
+    [[2.2, 0.9, 0.2], [2.6, -0.7, 1.1], [3.0, 0.25, -0.9]].forEach(([r, rx, rz], i) => { const h = new THREE.Group(); h.rotation.set(rx, 0, rz); const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 6, 220), basic(0.55, i !== 1, i === 1 ? 0x78DCD2 : 0xffffff)); h.add(ring); const e = glow(0.45, 1, i !== 1, i === 1 ? 0x78DCD2 : 0xffffff); h.add(e); atoms.add(h); electrons.push({ e, r, sp: 0.6 + i * 0.25, ph: i * 2 }); });
+    // the X
+    const X = new THREE.Group(); S.add(X); const arms = [];
+    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const arm = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), chrome); arm.scale.set(0.2, 1.05, 0.18); arm.rotation.z = a - Math.PI / 2; X.add(arm); arms.push({ arm, a }); }
+    // lattice
+    const lat = new THREE.Group(); S.add(lat);
+    const lg = new THREE.IcosahedronGeometry(3.1, 1);
+    lat.add(new THREE.LineSegments(new THREE.EdgesGeometry(lg), lineMat(0.32, true)));
+    const latPts = new THREE.Points(lg, new THREE.PointsMaterial(Object.assign({ color: 0xffffff, size: 0.16, map: tex, opacity: 1 }, add))); accMats.push(latPts.material); latPts.material.userData = { o: 1 }; lat.add(latPts);
+    // city
+    const city = new THREE.Group(); city.position.y = -2.2; S.add(city);
+    const grid = new THREE.GridHelper(64, 128, 0x78DCD2, 0x1d4a4d); grid.material.transparent = true; grid.material.depthWrite = false; city.add(grid);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshBasicMaterial({ color: 0x041316, transparent: true, depthWrite: false })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.renderOrder = -1; city.add(ground);
+    const towers = [], N = small ? 260 : 420; const box = new THREE.BoxGeometry(0.34, 1, 0.34); box.translate(0, 0.5, 0);
+    const darkT = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x0a2427, metalness: 0.7, roughness: 0.4, envMapIntensity: 0.6, transparent: true }), N); city.add(darkT);
+    const litN = Math.round(N * 0.12); const litT = new THREE.InstancedMesh(box, basic(0.95, true), litN); litT.material.blending = THREE.NormalBlending; city.add(litT);
+    for (let i = 0; i < N + litN; i++) { let x, z; do { x = (rnd() - 0.5) * 19; z = (rnd() - 0.5) * 19; } while (Math.hypot(x, z) < 3.2 || Math.hypot(x, z) > 9); towers.push({ x: Math.round(x / 0.6) * 0.6, z: Math.round(z / 0.6) * 0.6, h: 0.2 + Math.pow(rnd(), 2.2) * (i >= N ? 2.4 : 3.6) * (1 - Math.hypot(x, z) / 14), d: rnd() * 0.35, lit: i >= N }); }
+    const dm = new THREE.Object3D();
+    // planets
+    const sys = new THREE.Group(); S.add(sys); const planets = [];
+    [[3.4, 0.34, 0xD7F25C, 0.5], [4.6, 0.46, 0x78DCD2, 0.36], [5.9, 0.3, 0xe9f2f0, 0.28], [7.2, 0.56, 0x9fe870, 0.22], [8.6, 0.4, 0x3fb9b0, 0.17]].forEach(([r, s, c, sp], i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.007, 6, 260), basic(0.3, false, 0x78DCD2)); ring.rotation.x = Math.PI / 2; sys.add(ring);
+      const pg = new THREE.Group(); const body = new THREE.Mesh(new THREE.SphereGeometry(s, 40, 24), new THREE.MeshStandardMaterial({ color: 0x0c1f22, emissive: c, emissiveIntensity: 0.55, metalness: 0.3, roughness: 0.5, transparent: true })); pg.add(body); pg.add(glow(s * 5, 0.55, false, c)); sys.add(pg);
+      planets.push({ pg, body, ring, r, sp, ph: i * 1.3 });
+    });
+    // network of worlds
+    const net = new THREE.Group(); S.add(net); const pulses = [];
+    const worlds = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + rnd() * 0.4, r = 15 + rnd() * 11; const p = new THREE.Vector3(Math.cos(a) * r, (rnd() - 0.5) * 7, Math.sin(a) * r); worlds.push(p); const w = new THREE.Group(); w.position.copy(p); w.add(glow(3.2, 0.85, true)); const wr = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.01, 6, 120), basic(0.6, false, 0x78DCD2)); wr.rotation.x = 1.2 + rnd(); w.add(wr); net.add(w); }
+    const arc = (a, b, lift) => { const mid = a.clone().add(b).multiplyScalar(0.5); mid.y += lift; const cv2 = new THREE.QuadraticBezierCurve3(a, mid, b); const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv2.getPoints(48)), lineMat(0.45, true)); net.add(l); const pu = glow(0.7, 1, true); net.add(pu); pulses.push({ cv2, pu, sp: 0.15 + rnd() * 0.2, ph: rnd() }); };
+    const o = new THREE.Vector3(); worlds.forEach((w, i) => { arc(o, w, 4 + rnd() * 4); arc(w, worlds[(i + 1) % worlds.length], 2 + rnd() * 3); if (i % 3 === 0) arc(w, worlds[(i + 4) % worlds.length], 6); });
+    // camera keys
+    const keys = [[0, 0.5, 15, 0], [0, 0.25, 6.2, 0], [0, 0.4, 8.6, 0], [5.5, 3.2, 10.5, -0.6], [0, 7.5, 17, 0], [0, 13, 38, 0.5]];
+    let P = 0, alt = 0, raf = 0, on = true, t0 = performance.now();
+    const io = new IntersectionObserver((es) => { on = es[0].isIntersecting; }); io.observe(cv);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setO = (obj, k) => obj.traverse((n) => { const m = n.material; if (!m) return; const base = m.userData && m.userData.o != null ? m.userData.o : (m.isSprite || m.isSpriteMaterial ? 1 : 1); if (n.isSprite) m.opacity = (n.userData.o != null ? n.userData.o : 1) * k; else if (m.transparent) m.opacity = base * k; });
+    const frame = (now) => {
+      const r = read(); const t = reduce ? 4 : (now - t0) / 1000;
+      P += (r.p - P) * (reduce ? 1 : 0.07); alt += ((r.alt ? 1 : 0) - alt) * 0.06;
+      acc.copy(A0).lerp(A1, alt); accMats.forEach((m) => m.color.copy(acc)); rim.color.copy(acc);
+      const W = cv.clientWidth || 1, H = cv.clientHeight || 1, dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.6);
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; if (W < 760) cam.setViewOffset(W, H, 0, H * 0.19, W, H); else cam.setViewOffset(W, H, -W * 0.25, H * 0.05, W, H); cam.updateProjectionMatrix(); }
+      // camera
+      const s = Math.min(4.999, P * 5), i = Math.floor(s), f = sm(0, 1, s - i), k0 = keys[i], k1 = keys[i + 1];
+      const cx = lerp(k0[0], k1[0], f), cy = lerp(k0[1], k1[1], f), cz = lerp(k0[2], k1[2], f), ty = lerp(k0[3], k1[3], f);
+      const ang = t * 0.035 + P * 1.4; const zoom = small ? 1.25 : 1;
+      cam.position.set((cx * Math.cos(ang) + cz * Math.sin(ang)) * zoom, cy * zoom, (-cx * Math.sin(ang) + cz * Math.cos(ang)) * zoom); cam.lookAt(0, ty, 0);
+      // phase weights
+      const ex = sm(0.17, 0.33, P), xf = sm(0.24, 0.38, P), cityK = sm(0.42, 0.52, P) * (1 - sm(0.62, 0.7, P)), latK = sm(0.4, 0.5, P) * (1 - sm(0.66, 0.74, P)), plK = sm(0.6, 0.7, P), nwK = sm(0.79, 0.9, P), atomK = 1 - sm(0.3, 0.42, P);
+      // core
+      const pulse = 1 + Math.sin(t * 2.2) * 0.06; heart.scale.setScalar((1 - xf * 0.55) * pulse); g1.scale.setScalar((3.2 + ex * 2.4 * (1 - xf)) * pulse); g1.material.opacity = 0.9; g2.material.opacity = 0.24 + ex * (1 - xf) * 0.18;
+      // shell
+      shell.visible = ex < 0.999; ironM.opacity = 1 - sm(0.45, 1, ex); seams.material.opacity = (0.5 + Math.sin(t * 3) * 0.3 + ex) * (1 - ex);
+      shards.forEach((d) => { d.m.position.copy(d.home).addScaledVector(d.dir, ex * d.sp); d.m.rotation.set(d.rx * ex, d.ry * ex, 0); });
+      shell.rotation.y = t * 0.12; shell.rotation.x = Math.sin(t * 0.2) * 0.2;
+      // atoms
+      atoms.visible = atomK > 0.01; setO(atoms, atomK); electrons.forEach((e) => { const a = e.ph + t * e.sp; e.e.position.set(Math.cos(a) * e.r, Math.sin(a) * e.r, 0); }); atoms.rotation.y = t * 0.05;
+      // X
+      X.visible = xf > 0.001; chrome.opacity = Math.min(1, xf * 1.4);
+      const xs = lerp(1, 0.75, plK) * (1 - nwK * 0.3);
+      arms.forEach(({ arm, a }) => { const d = lerp(5.5, 0.96, xf) * xs; arm.position.set(Math.cos(a) * d, Math.sin(a) * d, 0); arm.scale.set(0.2 * xs, 1.05 * xs, 0.18 * xs); });
+      X.lookAt(cam.position); X.rotateY(Math.sin(t * 0.3) * 0.35 + (1 - xf) * 3); X.rotateZ((1 - xf) * 1.5);
+      // lattice
+      lat.visible = latK > 0.01; setO(lat, latK); lat.rotation.y = t * 0.06; lat.scale.setScalar(0.8 + latK * 0.2);
+      // city
+      city.visible = cityK > 0.01; grid.material.opacity = cityK * 0.55; ground.material.opacity = cityK; darkT.material.opacity = cityK; litT.material.opacity = cityK;
+      if (city.visible) { let di = 0, li = 0; towers.forEach((tw) => { const g = sm(tw.d, tw.d + 0.65, cityK); dm.position.set(tw.x, 0, tw.z); dm.scale.set(1, Math.max(0.001, tw.h * g), 1); dm.updateMatrix(); if (tw.lit) litT.setMatrixAt(li++, dm.matrix); else darkT.setMatrixAt(di++, dm.matrix); }); darkT.instanceMatrix.needsUpdate = true; litT.instanceMatrix.needsUpdate = true; }
+      // planets
+      sys.visible = plK > 0.01; planets.forEach((p) => { const a = p.ph + t * p.sp * 0.35; p.pg.position.set(Math.cos(a) * p.r, 0, Math.sin(a) * p.r); p.pg.scale.setScalar(plK); p.body.material.opacity = plK; p.ring.material.opacity = 0.3 * plK; p.pg.children[1].material.opacity = 0.55 * plK; });
+      sys.rotation.x = 0.12; sys.rotation.z = 0.08;
+      // network
+      net.visible = nwK > 0.01; setO(net, nwK); pulses.forEach((p) => { const u = (p.ph + t * p.sp) % 1; p.pu.position.copy(p.cv2.getPoint(u)); }); net.rotation.y = t * 0.01;
+      rim.intensity = 2 + ex * 6 * (1 - xf);
+      R.render(S, cam);
+    };
+    const loop = (now) => { raf = requestAnimationFrame(loop); if (on) frame(now); };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); R.dispose(); };
+  }
+  startVault(cv, read) {
+    const THREE = window.THREE;
+    if (!THREE || !THREE.RoomEnvironment) return null;
+    let R;
+    try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { return null; }
+    const lin = (h) => new THREE.Color(h).convertSRGBToLinear();
+    R.setClearColor(lin(0x050708), 1);
+    R.outputEncoding = THREE.sRGBEncoding;
+    R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
+    R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+    const S = new THREE.Scene();
+    
+    const pm = new THREE.PMREMGenerator(R);
+    const envS = new THREE.Scene(); envS.background = new THREE.Color(0x000000);
+    const sb = (w, h, x, y, z, rx, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 0.96), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.x = rx; envS.add(m); };
+    envS.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.06, 0.065, 0.07), side: THREE.BackSide })));
+    sb(9, 4, 0, 9, 3, Math.PI / 2, 16); sb(16, 1.4, 0, 3.2, 16, 0, 4); sb(1.4, 10, -9, 2, 7, 0, 3.2); sb(1.4, 10, 9, 2, 7, 0, 3.2); sb(6, 1.5, 0, 7, -6, 0, 2.5); sb(0.6, 10, -4.5, 2, 12, 0, 6); sb(0.6, 10, 4.5, 2, 12, 0, 6);
+    S.environment = pm.fromScene(envS, 0.015).texture;
+    const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 400);
+    const small = () => (cv.clientWidth || 1) < 760;
+    const ctex = (w, h, draw, srgb) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = Math.min(16, R.capabilities.getMaxAnisotropy()); return t; };
+    const turned = ctex(512, 512, (g) => { g.fillStyle = '#8b9497'; g.fillRect(0, 0, 512, 512); for (let r = 2; r < 256; r++) { const v = 125 + Math.random() * 50; g.strokeStyle = 'rgba(' + v + ',' + (v + 3) + ',' + (v + 5) + ',0.3)'; g.beginPath(); g.arc(256, 256, r, 0, 6.283); g.stroke(); } }, true);
+    const brushed = ctex(512, 512, (g) => { g.fillStyle = '#6d7578'; g.fillRect(0, 0, 512, 512); for (let x = 0; x < 512; x++) { const v = 85 + Math.random() * 70; g.fillStyle = 'rgba(' + v + ',' + (v + 4) + ',' + (v + 6) + ',0.22)'; g.fillRect(x, 0, 1, 512); } }, true);
+    const rings = ctex(16, 1024, (g) => { g.fillStyle = '#8f989b'; g.fillRect(0, 0, 16, 1024); for (let y = 0; y < 1024; y++) { const v = 128 + Math.random() * 46; g.fillStyle = 'rgba(' + v + ',' + (v + 3) + ',' + (v + 5) + ',0.32)'; g.fillRect(0, y, 16, 1); } }, true);
+    const ringsR = ctex(16, 1024, (g) => { g.fillStyle = '#6a6a6a'; g.fillRect(0, 0, 16, 1024); for (let y = 0; y < 1024; y++) { const v = 80 + Math.random() * 80; g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(0, y, 16, 1); } });
+    const glowT = ctex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+    const glow = (s, o, col) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.scale.set(s, s, 1); return m; };
+    const steel = new THREE.MeshStandardMaterial({ color: lin(0xd4dadc), metalness: 1, roughness: 0.15, map: turned, envMapIntensity: 1.0 });
+    const lathe = new THREE.MeshStandardMaterial({ color: lin(0xd4dadc), metalness: 1, roughness: 0.14, map: rings, roughnessMap: ringsR, envMapIntensity: 1.3 });
+    const plate = new THREE.MeshStandardMaterial({ color: lin(0x8e979a), metalness: 1, roughness: 0.2, map: brushed, envMapIntensity: 1.1 });
+    const wallM = new THREE.MeshStandardMaterial({ color: lin(0x262d30), metalness: 0.85, roughness: 0.5, map: brushed, envMapIntensity: 0.35 });
+    const chrome = new THREE.MeshStandardMaterial({ color: lin(0xf4f6f7), metalness: 1, roughness: 0.06, envMapIntensity: 1.6 });
+    const dark = new THREE.MeshStandardMaterial({ color: lin(0x101517), metalness: 0.8, roughness: 0.5 });
+    const glowM = new THREE.MeshBasicMaterial({ color: 0xD7F25C, toneMapped: false });
+    const limeM = new THREE.MeshBasicMaterial({ color: 0xD7F25C, toneMapped: false });
+    const Z = (g) => { g.rotateX(Math.PI / 2); return g; };
+    // lights
+    S.add(new THREE.HemisphereLight(lin(0x9fb6b4), lin(0x020303), 0.02));
+    const spot = new THREE.SpotLight(0xfff3e2, 10, 40, 0.55, 0.85, 1.2); spot.position.set(-3.2, 10, 6.5); spot.target.position.set(0, -0.4, 0); spot.shadow.bias = -0.0003; spot.shadow.normalBias = 0.02; spot.shadow.radius = 5; spot.castShadow = true; spot.shadow.mapSize.set(4096, 4096); S.add(spot); S.add(spot.target);
+    const fill = new THREE.PointLight(0xD7F25C, 0.8, 6, 2); fill.position.set(0, -2.6, 2.2); S.add(fill);
+    const rimL = new THREE.SpotLight(0xdfeaff, 2.2, 22, 0.6, 0.9, 1.4); rimL.position.set(6, 3, 4); rimL.target.position.set(0, 0, 0); S.add(rimL); S.add(rimL.target);
+    const root = new THREE.Group(); S.add(root);
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(3.4, 10, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff2dc, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+    beam.position.set(0, 4.5, 2.4); beam.rotation.x = -0.18; beam.visible = false;
+    const DN = 260, dpos = new Float32Array(DN * 3), dsp = []; for (let i = 0; i < DN; i++) { const y = -2.5 + Math.random() * 9, k = (9.5 - y) / 10; dpos.set([(Math.random() - 0.5) * 5.2 * (1 - k), y, 1 + Math.random() * 3], i * 3); dsp.push(0.05 + Math.random() * 0.12); }
+    const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+    const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ color: 0xfff4e0, size: 0.035, map: glowT, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); S.add(dust);
+    // geometry constants: tall rectangular walk-in vault door
+    const CY = -0.25, HW = 1.5, HH = 2.45;
+    const rect = (w, h, cx, cy, r) => { const sh = new THREE.Shape(); const x0 = cx - w, x1 = cx + w, y0 = cy - h, y1 = cy + h; r = r || 0; sh.moveTo(x0 + r, y0); sh.lineTo(x1 - r, y0); if (r) sh.quadraticCurveTo(x1, y0, x1, y0 + r); sh.lineTo(x1, y1 - r); if (r) sh.quadraticCurveTo(x1, y1, x1 - r, y1); sh.lineTo(x0 + r, y1); if (r) sh.quadraticCurveTo(x0, y1, x0, y1 - r); sh.lineTo(x0, y0 + r); if (r) sh.quadraticCurveTo(x0, y0, x0 + r, y0); return sh; };
+    const hole = (w, h, cx, cy) => { const p = new THREE.Path(); p.moveTo(cx - w, cy - h); p.lineTo(cx - w, cy + h); p.lineTo(cx + w, cy + h); p.lineTo(cx + w, cy - h); p.lineTo(cx - w, cy - h); return p; };
+    const rr = (w, h, r) => rect(w, h, 0, 0, r);
+    // wall
+    const wallS = rect(13, 6, 0, 2.2); wallS.holes.push(hole(HW, HH, 0, CY));
+    brushed.wrapS = brushed.wrapT = THREE.RepeatWrapping; brushed.repeat.set(0.25, 0.25);
+    const wall = new THREE.Mesh(new THREE.ShapeGeometry(wallS), wallM); wall.position.set(0, 0, -0.42); wall.receiveShadow = true; root.add(wall);
+    for (let i = -6; i <= 6; i++) { if (Math.abs(i) < 3) continue; const seam = new THREE.Mesh(new THREE.BoxGeometry(0.03, 12, 0.02), dark); seam.position.set(i * 1.7, 2.2, -0.4); root.add(seam); }
+    // floor
+    const floorTex = ctex(512, 512, (g) => { g.fillStyle = '#0d1113'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#030506'; g.lineWidth = 4; for (let i = 0; i <= 512; i += 128) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); } }, true);
+    floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(6, 6);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshStandardMaterial({ map: floorTex, metalness: 0.6, roughness: 0.22, envMapIntensity: 0.5 })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, CY - HH - 0.2, 8); floor.receiveShadow = true; root.add(floor);
+    // massive steel frame
+    const frame = new THREE.Group(); root.add(frame);
+    const fS = rect(HW + 0.5, HH + 0.575, 0, CY + 0.225, 0.12); fS.holes.push(hole(HW + 0.02, HH + 0.02, 0, CY));
+    const fp = new THREE.Mesh(new THREE.ExtrudeGeometry(fS, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 4 }), plate); fp.position.z = -0.48; fp.castShadow = true; fp.receiveShadow = true; frame.add(fp);
+    const fS2 = rect(HW + 0.22, HH + 0.385, 0, CY + 0.235, 0.04); fS2.holes.push(hole(HW + 0.02, HH + 0.02, 0, CY));
+    const fp2 = new THREE.Mesh(new THREE.ExtrudeGeometry(fS2, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), (() => { const m = chrome.clone(); m.color = new THREE.Color(0x3a4146); m.roughness = Math.max(0.35, m.roughness || 0); if ('envMapIntensity' in m) m.envMapIntensity = 0.6; return m; })()); fp2.position.z = 0.0; frame.add(fp2); const lgC = document.createElement('canvas'); lgC.width = 1024; lgC.height = 256; const lgX = lgC.getContext('2d'); lgX.save(); lgX.scale(4, 1); const lgG = lgX.createRadialGradient(128, 128, 0, 128, 128, 128); lgG.addColorStop(0, 'rgba(12,15,17,0.97)'); lgG.addColorStop(0.68, 'rgba(12,15,17,0.93)'); lgG.addColorStop(0.86, 'rgba(12,15,17,0.55)'); lgG.addColorStop(1, 'rgba(12,15,17,0)'); lgX.fillStyle = lgG; lgX.fillRect(0, 0, 256, 256); lgX.restore(); const lgT = new THREE.CanvasTexture(lgC); lgT.encoding = THREE.sRGBEncoding; const lgP = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW + 1.5, 0.95), new THREE.MeshBasicMaterial({ map: lgT, transparent: true, depthWrite: false, toneMapped: false })); lgP.position.set(0, CY + HH + 0.32, 0.09); lgP.renderOrder = 2; frame.add(lgP);
+    for (let k = 0; k < 7; k++) { [-1, 1].forEach((sx) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), chrome); b.rotation.x = Math.PI / 2; b.position.set(sx * (HW + 0.34), CY - HH + 0.25 + k * (2 * HH - 0.3) / 6, 0.0); frame.add(b); }); }
+    // threshold + light strip
+    const mailA = new THREE.Object3D(); mailA.position.set(0, CY - HH - 0.45, 0); root.add(mailA);
+    const topA = new THREE.Object3D(); topA.position.set(0, CY + HH + 0.62, 0.05); root.add(topA); const bandA = new THREE.Object3D(); bandA.position.set(0, CY + HH + 0.32, 0.05); root.add(bandA); const bandB = new THREE.Object3D(); bandB.position.set(0, CY + HH + 0.02, 0.05); root.add(bandB);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(2 * HW + 1.2, 0.12, 0.9), chrome); sill.position.set(0, CY - HH - 0.14, 0.15); sill.receiveShadow = true; frame.add(sill);
+    // portal surround
+    const portal = new THREE.Group(); root.add(portal);
+    const stepS = rect(HW + 1.5, HH + 1.25, 0, CY + 0.45, 0.06); stepS.holes.push(hole(HW + 0.55, HH + 0.5, 0, CY + 0.1));
+    const step = new THREE.Mesh(new THREE.ExtrudeGeometry(stepS, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3 }), wallM); step.position.z = -0.66; step.receiveShadow = true; step.castShadow = true; portal.add(step);
+    [-1, 1].forEach((sx) => { const col = new THREE.Mesh(new THREE.BoxGeometry(0.62, 9, 0.62), plate); col.position.set(sx * (HW + 2.25), 1.2, -0.3); col.castShadow = true; col.receiveShadow = true; portal.add(col); for (let k = 0; k < 9; k++) { const gr = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.025, 0.64), dark); gr.position.set(sx * (HW + 2.25), CY - HH + k * 0.9, -0.3); portal.add(gr); } });
+    const lintTex = ctex(1024, 128, (g) => { g.fillStyle = '#2a3235'; g.fillRect(0, 0, 1024, 128); g.font = '600 64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';  }, true);
+    const lint = new THREE.Mesh(new THREE.BoxGeometry(2 * HW + 5.1, 0.7, 0.6), [plate, plate, plate, plate, new THREE.MeshStandardMaterial({ map: lintTex, metalness: 0.85, roughness: 0.3, envMapIntensity: 0.9 }), plate]); lint.position.set(0, CY + HH + 1.15, -0.25); lint.castShadow = true; portal.add(lint); const lintTop = new THREE.Object3D(); lintTop.position.set(0, CY + HH + 1.15, 0.06); root.add(lintTop); const lintEdge = new THREE.Object3D(); lintEdge.position.set(0, CY + HH + 1.5, 0.05); root.add(lintEdge);
+    // interior: deep space warp to the site
+    const tunnel = new THREE.Group(); tunnel.position.set(0, CY, -0.3); root.add(tunnel); const tRings = [], rails = [];
+    const TL = 170;
+    const CL = 46, CR = 1.42; const cor = new THREE.Group(); tunnel.add(cor); const cLights = [];
+    const corM = new THREE.MeshStandardMaterial({ color: lin(0x010202), metalness: 0.2, roughness: 0.9, side: THREE.DoubleSide, envMapIntensity: 0.02 });
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, CL, 64, 1, true), corM); tube.rotation.x = Math.PI / 2; tube.position.z = -CL / 2 - 0.12; cor.add(tube);
+    const capS = rect(HW + 0.02, HH + 0.02, 0, 0, 0); const ch = new THREE.Path(); ch.absarc(0, 0, CR, 0, Math.PI * 2, true); capS.holes.push(ch);
+    const cap = new THREE.Mesh(new THREE.ShapeGeometry(capS, 64), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide })); cap.position.z = -0.12; cor.add(cap);
+    const cMat = (c) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const ringLip = new THREE.Mesh(new THREE.TorusGeometry(CR, 0.03, 10, 96), cMat(0xD7F25C)); ringLip.position.z = -0.14; cor.add(ringLip); cLights.push(ringLip);
+    for (let i = 0; i < 30; i++) { const acc = i % 4 === 0; const r = new THREE.Mesh(new THREE.TorusGeometry(CR - 0.015, acc ? 0.016 : 0.01, 6, 96), cMat(acc ? 0x5E6B26 : 0x1E2A2B)); r.position.z = -1 - i * 1.5; cor.add(r); cLights.push(r); }
+    for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, lime = k % 2 === 0; const m = new THREE.Mesh(new THREE.BoxGeometry(lime ? 0.03 : 0.018, 0.012, CL), cMat(lime ? 0x4A5520 : 0x18282A)); m.position.set(Math.cos(a) * (CR - 0.02), Math.sin(a) * (CR - 0.02), -CL / 2 - 0.12); m.rotation.z = a + Math.PI / 2; cor.add(m); cLights.push(m); }
+    const exitG = glow(6, 0, 0xCFFFF0); exitG.position.set(0, 0, -CL - 1); cor.add(exitG);
+    const nebT = ctex(2048, 1024, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; const cols = [[20, 120, 115], [150, 185, 40], [30, 50, 130], [70, 35, 120], [15, 80, 90]]; let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; for (let i = 0; i < 140; i++) { const c = cols[i % cols.length]; const x = w * (0.5 + (rnd() - 0.5) * 0.9 * (0.4 + rnd())), y = h * (0.5 + (rnd() - 0.5) * 0.8), r = 40 + rnd() * 260; const a = 0.05 + rnd() * 0.09; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(' + c + ',' + a + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * (1 + rnd()), r, rnd() * 3, 0, 6.283); g.fill(); } for (let i = 0; i < 5000; i++) { const b = rnd(); const s = b > 0.985 ? 2.2 : b > 0.9 ? 1.4 : 0.8; g.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.75) + ')'; g.fillRect(rnd() * w, rnd() * h, s, s); } const vg = g.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, w * 0.6); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'source-over'; g.fillStyle = vg; g.fillRect(0, 0, w, h); }, true);
+    const neb = new THREE.Mesh(new THREE.PlaneGeometry(320, 160), new THREE.MeshBasicMaterial({ map: nebT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); tunnel.add(neb);
+    const SN = 2600, starPos = new Float32Array(SN * 3), sgeo = new THREE.BufferGeometry(), lpos = new Float32Array(SN * 6), lcol = new Float32Array(SN * 6), lgeo = new THREE.BufferGeometry();
+    const tint = [[1, 1, 1], [0.84, 0.95, 0.36], [0.55, 0.95, 0.9], [0.75, 0.82, 1]];
+    for (let i = 0; i < SN; i++) { const a = Math.random() * 6.283, r = 0.7 + Math.pow(Math.random(), 0.7) * 26; starPos[i * 3] = Math.cos(a) * r; starPos[i * 3 + 1] = Math.sin(a) * r * 0.75; starPos[i * 3 + 2] = -CL - 2 - Math.random() * TL; const c = tint[Math.random() < 0.6 ? 0 : 1 + Math.floor(Math.random() * 3)]; for (let k = 0; k < 3; k++) { lcol[i * 6 + k] = c[k]; lcol[i * 6 + 3 + k] = c[k] * 0.05; } }
+    sgeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const sparks = new THREE.Points(sgeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, map: glowT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); tunnel.add(sparks);
+    lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3)); lgeo.setAttribute('color', new THREE.BufferAttribute(lcol, 3));
+    const streaks = new THREE.LineSegments(lgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); streaks.frustumCulled = false; tunnel.add(streaks);
+    const bg1 = glow(10, 0, 0xE4FFC8); tunnel.add(bg1);
+    const bl = new THREE.PointLight(0xBFE8FF, 0, 14, 1.4); bl.position.z = -1.6; tunnel.add(bl);
+    let prevCamZ = null;
+    // three heavy hinges
+    [CY + 1.6, CY, CY - 1.6].forEach((y) => { const h = new THREE.Group(); h.position.set(-HW - 0.16, y, 0.18); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.72, 40), chrome); h.add(c); [0.38, -0.38].forEach((yy) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 40), steel); cap.position.y = yy; h.add(cap); }); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.1), plate); arm.position.set(0.3, 0, -0.02); h.add(arm); h.children.forEach((m) => { m.castShadow = true; }); root.add(h); });
+    // door slab on hinge
+    const DX = HW;
+    const hinge = new THREE.Group(); hinge.position.set(-HW, CY, 0.12); root.add(hinge);
+    const door = new THREE.Group(); door.position.set(DX, 0, 0); hinge.add(door);
+    const add = (m, z) => { m.position.z = z; m.castShadow = true; m.receiveShadow = true; door.add(m); return m; };
+    add(new THREE.Mesh(new THREE.ExtrudeGeometry(rr(HW - 0.04, HH - 0.04, 0.05), { depth: 0.36, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.04, bevelSegments: 4 }), plate), -0.22);
+    add(new THREE.Mesh(new THREE.ExtrudeGeometry(rr(HW - 0.22, HH - 0.22, 0.04), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 3 }), steel), 0.2);
+    [].forEach(([x, y, w, h]) => { const p = new THREE.Mesh(new THREE.ExtrudeGeometry(rect(w, h, x, y, 0.03), { depth: 0.02, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }), lathe); p.position.z = 0.27; door.add(p); });
+    for (let k = 0; k < 5; k++) { const g = new THREE.Mesh(new THREE.BoxGeometry(2 * HW - 0.5, 0.012, 0.01), dark); g.position.set(0, -HH + 1.0 + k * 0.02 + 3.0 + (k - 2) * 0.12 - 3.0, 0.271); }
+    const lr = add(new THREE.Mesh(new THREE.BoxGeometry(2 * HW - 0.5, 0.008, 0.005), new THREE.MeshBasicMaterial({ color: 0x0b0f10, toneMapped: false })), 0.296); lr.position.y = -HH + 1.0; lr.visible = false;
+    const pins = []; for (let k = 0; k < 6; k++) { const pn = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 24), chrome); pn.rotation.z = Math.PI / 2; pn.position.set(HW + 0.06, -HH + 0.55 + k * (2 * HH - 1.1) / 5, 0.0); door.add(pn); pins.push(pn); }
+    const padGlow = glow(0.01, 0, 0xD7F25C);
+    // 8-spoke wheel
+    const wheel = new THREE.Group(); wheel.position.set(0, 0.78, 0.44); wheel.scale.setScalar(0.8); door.add(wheel);
+    // door logo plate (engraved X mark + wordmark)
+    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 256; const lx = lc.getContext('2d');
+    lx.fillStyle = '#1b2124'; lx.fillRect(0, 0, 1024, 256);
+    const drawPlate = () => {
+      lx.fillStyle = '#1b2124'; lx.fillRect(0, 0, 1024, 256);
+      lx.save(); lx.translate(125, 13); lx.scale(1.2, 1.2); lx.translate(-30, -26);
+      const lm = lx.createLinearGradient(0, 64, 0, 214); lm.addColorStop(0, '#F4FFC2'); lm.addColorStop(0.4, '#CDF24A'); lm.addColorStop(0.52, '#6E8E14'); lm.addColorStop(0.66, '#D4F45A'); lm.addColorStop(1, '#9CC21E');
+      const lb = lx.createLinearGradient(34, 214, 318, 30); lb.addColorStop(0, '#8DB51A'); lb.addColorStop(0.6, '#CDF24A'); lb.addColorStop(1, '#F6FFD0');
+      lx.beginPath(); lx.moveTo(40, 64); lx.lineTo(96, 64); lx.lineTo(196, 214); lx.lineTo(140, 214); lx.closePath(); lx.fillStyle = lm; lx.fill();
+      lx.fillStyle = lb; lx.fill(new Path2D('M34,214 C104,146 190,70 318,30 C214,84 142,150 96,214 Z'));
+      const cr = lx.createLinearGradient(0, 107, 0, 206); cr.addColorStop(0, '#FFFFFF'); cr.addColorStop(0.34, '#D6DADD'); cr.addColorStop(0.5, '#7E858C'); cr.addColorStop(0.6, '#F1F3F4'); cr.addColorStop(1, '#9BA2A8');
+      const ip = new Path2D('M212.0 206.0V106.63H236.04V206.0ZM347.04 206.0 311.11 171.00H342.94L372.72 199.75V206.0ZM251.46 206.0V106.77H348.56Q355.21 106.77 360.75 109.46Q366.29 112.15 369.64 116.70Q372.99 121.25 372.99 126.62V152.80Q372.99 158.18 369.64 162.73Q366.29 167.28 360.75 169.96Q355.21 172.65 348.56 172.65L275.76 172.77V206.0ZM276.74 152.64H347.41Q347.82 152.64 348.10 152.42Q348.39 152.19 348.39 151.86V127.45Q348.39 127.12 348.10 126.88Q347.82 126.65 347.41 126.65H276.74Q276.34 126.65 276.05 126.88Q275.76 127.12 275.76 127.45V151.86Q275.76 152.19 276.05 152.42Q276.34 152.64 276.74 152.64ZM414.65 206.0Q408.00 206.0 402.46 203.32Q396.92 200.64 393.65 196.11Q390.37 191.58 390.37 186.15V126.48Q390.37 121.05 393.65 116.52Q396.92 111.99 402.46 109.31Q408.00 106.63 414.65 106.63H487.62Q494.22 106.63 499.71 109.31Q505.21 111.99 508.55 116.52Q511.90 121.05 511.90 126.48V186.15Q511.90 191.58 508.55 196.11Q505.21 200.64 499.71 203.32Q494.22 206.0 487.62 206.0ZM415.66 186.01H486.33Q486.73 186.01 487.02 185.77Q487.31 185.53 487.31 185.21V127.42Q487.31 127.10 487.02 126.86Q486.73 126.62 486.33 126.62H415.66Q415.25 126.62 414.97 126.86Q414.68 127.10 414.68 127.42V185.21Q414.68 185.53 414.97 185.77Q415.25 186.01 415.66 186.01ZM530.47 206.0V106.63H556.24L627.40 175.91V106.63H652.0V206.0H626.22L554.77 136.48V206.0Z'); lx.save(); lx.translate(18, 4); lx.fillStyle = '#0a0d0e'; lx.fill(ip); lx.restore(); lx.save(); lx.translate(18, 0); lx.fillStyle = cr; lx.fill(ip); lx.restore();
+      lx.restore();
+    };
+    drawPlate();
+    const lTex = new THREE.CanvasTexture(lc); lTex.encoding = THREE.sRGBEncoding; lTex.anisotropy = 8;
+    const logoPlate = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW - 0.95, (2 * HW - 0.95) / 4), new THREE.MeshStandardMaterial({ map: lTex, metalness: 0.85, roughness: 0.3, envMapIntensity: 1.1 })); logoPlate.position.set(0, HH - 0.62, 0.305);
+    const P = (x, y) => { const o = new THREE.Object3D(); o.position.set(x, y, 0.3); door.add(o); return o; };
+    const pc = P(0, -1.55), pr = P(1.0, -1.55);
+    const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+    const srect = (a, b, W, H) => { a.getWorldPosition(v1).project(cam); const x1 = (v1.x + 1) / 2 * W, y1 = (1 - v1.y) / 2 * H; b.getWorldPosition(v1).project(cam); const x2 = (v1.x + 1) / 2 * W, y2 = (1 - v1.y) / 2 * H; return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)]; };
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * 6.283 + Math.PI / 8; const g = new THREE.Group(); g.rotation.z = a; wheel.add(g);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.06, 0.95, 28), chrome); sp.rotation.z = Math.PI / 2; sp.position.x = 0.72; g.add(sp);
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 28), chrome); col.rotation.z = Math.PI / 2; col.position.x = 1.17; g.add(col);
+      const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 8, 24), chrome); grip.rotation.z = Math.PI / 2; grip.position.x = 1.36; g.add(grip);
+      g.children.forEach((m) => { m.castShadow = true; });
+    }
+    const hp = [[0, 0.16], [0.12, 0.155], [0.2, 0.14], [0.26, 0.11], [0.3, 0.08], [0.42, 0.06], [0.46, 0.03], [0.5, -0.04], [0.5, -0.12]].map(([r, z]) => new THREE.Vector2(r, z));
+    const hg = new THREE.LatheGeometry(hp.slice().reverse(), 96); hg.rotateX(Math.PI / 2); hg.computeVertexNormals();
+    const hub = new THREE.Mesh(hg, chrome); hub.castShadow = true; wheel.add(hub);
+    const X = new THREE.Group(); X.position.z = 0.165; X.scale.setScalar(0.8); X.visible = false;
+    const capD = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.21, 0.04, 96), new THREE.MeshStandardMaterial({ color: lin(0x3a4245), metalness: 0.9, roughness: 0.3, map: turned, envMapIntensity: 1.0 })); capD.rotation.x = Math.PI / 2; capD.position.z = 0.15; wheel.add(capD);
+    const capR = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.008, 12, 96), chrome); capR.position.z = 0.17; wheel.add(capR);
+    const markT = ctex(512, 512, (g) => { g.clearRect(0, 0, 512, 512); const P = [[50, 0], [61, 35], [98, 35], [68, 57], [79, 91], [50, 70], [21, 91], [32, 57], [2, 35], [39, 35]]; g.translate(256, 262); g.scale(3.3, 3.3); g.translate(-50, -50); g.beginPath(); P.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.shadowColor = 'rgba(215,242,92,0.95)'; g.shadowBlur = 14; const gr = g.createLinearGradient(0, 0, 0, 100); gr.addColorStop(0, '#F3FFB0'); gr.addColorStop(0.55, '#D7F25C'); gr.addColorStop(1, '#A9C92A'); g.fillStyle = gr; g.fill(); g.shadowBlur = 0; g.fill(); }, true);
+    const markP = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.33), new THREE.MeshBasicMaterial({ map: markT, transparent: true, toneMapped: false, depthWrite: false })); markP.position.set(0, 0.78, 0.44 + 0.172 * 0.8); markP.scale.setScalar(0.8); door.add(markP);
+
+    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const arm = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), chrome); arm.scale.set(0.035, 0.13, 0.025); arm.position.set(Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0); arm.rotation.z = a - Math.PI / 2; X.add(arm); }
+    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), limeM); core.rotation.z = Math.PI / 4; X.add(core); X.add(glow(0.3, 0.5, 0xD7F25C));
+    // pointer
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    const onMove = (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0, t0 = performance.now(), openT = -1, errT = -1, last = 'idle', fit = false, baseD = 12, spinA = 0, spinV = 0, lastT = 0;
+    const onRs = () => { fit = false; }; window.addEventListener('resize', onRs);
+    const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+    let topPx0 = 0;
+    const io = (x) => x < 0 ? 0 : x > 1 ? 1 : (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const RED = new THREE.Color(0xFF5A48), CYAN = new THREE.Color(0xD7F25C), LIME = new THREE.Color(0xD7F25C);
+    const loop = (now) => {
+      raf = requestAnimationFrame(loop);
+      const st = read(); const t = (now - t0) / 1000;
+      if (st !== last) { if (st === 'opening') openT = t; if (st === 'error') errT = t; last = st; }
+      const W = cv.clientWidth || 1, H = cv.clientHeight || 1, dpr = Math.min(window.devicePixelRatio || 1, 3);
+      if (!fit || cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+        R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H;
+        const tanH = Math.tan(12 * Math.PI / 180);
+        const dH = (2 * HH + 1.05) / (2 * tanH), dW = (HW + 0.2) / (tanH * cam.aspect);
+        baseD = Math.max(dH, dW); cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.position.set(0, -0.1, baseD); cam.lookAt(0, -0.1, 0); cam.updateMatrixWorld(); S.updateMatrixWorld(); topA.getWorldPosition(v1).project(cam); const topPx = (1 - v1.y) / 2 * H; topPx0 = topPx; cam.setViewOffset(W, H, 0, topPx, W, H);
+        cam.updateProjectionMatrix(); fit = true;
+      }
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      const o = openT < 0 ? -1 : (reduce ? 10 : t - openT);
+      const wheelK = io(o / 0.45), popK = ease((o - 0.42) / 0.15), doorK = io((o - 0.5) / 0.75), fk = 0, walkK = 0;
+      const DT = baseD + CL + 150, d = baseD - walkK * DT;
+      const dr = reduce ? 0 : 1; const cy0 = -0.1 + (CY + 0.1) * Math.min(1, walkK * 4); const tpc = Math.min(1, Math.max(0, -(d + 0.3) / CL)), roll = io(tpc) * Math.PI * 2; cam.up.set(Math.sin(roll), Math.cos(roll), 0); if (o > 0) { cam.setViewOffset(W, H, 0, topPx0 * (1 - Math.min(1, walkK * 8)), W, H); cam.updateProjectionMatrix(); } cam.position.set(0, cy0, d); cam.lookAt(0, cy0, d - 10);
+      const fl = t < 1.2 ? (t < 0.25 ? 0 : (Math.sin(t * 47) > -0.2 ? 1 : 0.25)) : 1; spot.intensity = 10 * (reduce ? 1 : fl) * (1 + Math.sin(t * 3.1) * 0.015); beam.material.opacity = 0.035 * (reduce ? 1 : fl);
+      if (!reduce) { const p = dgeo.attributes.position; for (let i = 0; i < DN; i++) { let y = p.getY(i) - dsp[i] * 0.004; if (y < -2.5) y = 6.5; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t * 0.6 + i) * 0.0008); } p.needsUpdate = true; }
+      const dt = Math.min(0.05, t - lastT); lastT = t; if (o < 0 && !reduce) { spinA += 0.22 * dt; } wheel.rotation.z = spinA - wheelK * Math.PI * 1.5;
+      hinge.rotation.y = -doorK * 1.75; hinge.position.z = 0.12 + popK * 0.06;
+      const lightK = Math.max(doorK, 0);
+      tunnel.visible = false; const endK = Math.max(0, (fk - 0.72) / 0.28); const camZ = d - tunnel.position.z;
+      const vel = (fk > 0 && fk < 1) ? (1.1 * fk + 1.35 * fk * fk) * DT / 2.0 : 0;
+      const inCor = camZ > -CL - 1, bl2 = Math.min(9, vel * 0.03); cor.visible = camZ > -CL - 30; cLights.forEach((m) => {  m.material.opacity = lightK * (inCor ? 1 : Math.max(0, 1 + (camZ + CL + 1) / 20)); }); exitG.material.opacity = lightK * (inCor ? 0.25 : 0); exitG.scale.setScalar(6 + Math.max(0, 1 - (camZ + CL) / CL) * 4);
+      neb.position.set(0, 0, camZ - 175); neb.scale.setScalar(1 + walkK * 0.25); neb.material.opacity = lightK * 0.95;
+      bg1.position.set(0, 0, camZ - 60); bg1.scale.setScalar(4 + endK * endK * 60); bg1.material.opacity = lightK * (0.12 + endK * 0.88); bl.intensity = lightK * (inCor ? 0.3 : 4); bl.position.z = camZ - 2.5;
+      const sl = Math.min(22, vel * 0.075), wrapZ = camZ + 0.6;
+      for (let i = 0; i < SN; i++) { let z = starPos[i * 3 + 2]; if (z > wrapZ) { z -= TL; starPos[i * 3 + 2] = z; } const x = starPos[i * 3], y = starPos[i * 3 + 1]; lpos[i * 6] = x; lpos[i * 6 + 1] = y; lpos[i * 6 + 2] = z; lpos[i * 6 + 3] = x; lpos[i * 6 + 4] = y; lpos[i * 6 + 5] = z - sl; }
+      sgeo.attributes.position.needsUpdate = true; lgeo.attributes.position.needsUpdate = true;
+      sparks.material.opacity = lightK * Math.max(0.15, 1 - sl / 6) * (inCor ? 0.6 : 1); streaks.material.opacity = lightK * Math.min(1, sl / 1.5);
+      const e = errT < 0 ? 99 : t - errT, shake = e < 0.5 ? Math.sin(e * 60) * 0.03 * (1 - e / 0.5) : 0;
+      door.position.x = DX + shake; pins.forEach((pn) => { pn.position.x = HW + 0.06 - popK * 0.3; });
+      const err = e < 1.2;
+      glowM.color.copy(err ? RED : CYAN); padGlow.material.color.copy(err ? RED : CYAN); fill.color.copy(err ? RED : CYAN);
+      lr.material.color.set(err ? 0xFF5A48 : 0x0b0f10);
+      fill.intensity = 0.35 + Math.sin(t * 2) * 0.08;
+      S.updateMatrixWorld(); cam.updateMatrixWorld(); if (this._vpad) { pc.getWorldPosition(v1).project(cam); const cx = (v1.x + 1) / 2 * W, cy = (1 - v1.y) / 2 * H; pr.getWorldPosition(v1).project(cam); const ppu = Math.abs((v1.x + 1) / 2 * W - cx); this._vpad(cx, cy, ppu); }
+      if (this._vtop) { bandA.getWorldPosition(v1).project(cam); const by = (1 - v1.y) / 2 * H, bx = (v1.x + 1) / 2 * W; topA.getWorldPosition(v2).project(cam); const t0y = (1 - v2.y) / 2 * H; bandB.getWorldPosition(v2).project(cam); this._vtop(by, Math.max(12, (1 - v2.y) / 2 * H - t0y), bx); }
+      if (this._vmail) { mailA.getWorldPosition(v1).project(cam); this._vmail((1 - v1.y) / 2 * H, H); }
+      if (this._vhub) { markP.getWorldPosition(v1).project(cam); const hx = (v1.x + 1) / 2 * W, hy = (1 - v1.y) / 2 * H; v2.copy(markP.position); v2.x += 0.2; markP.parent.localToWorld(v2); v2.project(cam); this._vhub(hx, hy, Math.abs((v2.x + 1) / 2 * W - hx)); }
+      R.render(S, cam);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); window.removeEventListener('resize', onRs); R.dispose(); };
+  }
+  sec3D(cv, kind, readSel) {
+    const THREE = window.THREE;
+    if (!THREE || !THREE.RoomEnvironment) return null;
+    let R;
+    try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return null; }
+    R.setClearColor(0x000000, 0);
+    R.outputEncoding = THREE.LinearEncoding;
+    const S = new THREE.Scene();
+    const pm = new THREE.PMREMGenerator(R);
+    S.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    const LIME = 0xD7F25C, TEAL = 0x78DCD2;
+    const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+    const AB = { blending: THREE.AdditiveBlending, transparent: true, depthWrite: false };
+    const glow = (s, o, c) => { const m = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: tex, color: c, opacity: o }, AB))); m.scale.set(s, s, 1); return m; };
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xbfcdca, metalness: 1, roughness: 0.18, envMapIntensity: 1.1 });
+    S.add(new THREE.HemisphereLight(0x8fb0ad, 0x020606, 0.3));
+    const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4, 6, 8); S.add(key);
+    const rimL = new THREE.DirectionalLight(LIME, 1.6); rimL.position.set(-5, 2, -3); S.add(rimL);
+    const makeX = (len, thick) => { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const arm = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), chrome); arm.scale.set(thick, len, thick * 0.9); arm.position.set(Math.cos(a) * len * 0.92, Math.sin(a) * len * 0.92, 0); arm.rotation.z = a - Math.PI / 2; g.add(arm); } const core = new THREE.Mesh(new THREE.OctahedronGeometry(len * 0.26, 0), new THREE.MeshBasicMaterial({ color: LIME })); core.rotation.z = Math.PI / 4; g.add(core); g.add(glow(len * 2.4, 0.6, LIME)); return g; };
+    const root = new THREE.Group(); S.add(root);
+    const tick = [];
+    if (kind === 'orbit') {
+      cam.position.set(0, 5.2, 10.5); cam.lookAt(0, -0.2, 0);
+      const X = makeX(0.7, 0.15); root.add(X); tick.push((t) => { X.rotation.y = t * 0.6; });
+      const cols = [LIME, TEAL, 0xe9f2f0, 0x9fe870, 0x3fb9b0];
+      for (let i = 0; i < 5; i++) {
+        const r = 1.9 + i * 0.85, tilt = (i - 2) * 0.06;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 6, 220), new THREE.MeshBasicMaterial(Object.assign({ color: TEAL, opacity: 0.35 }, AB))); ring.rotation.x = Math.PI / 2 + tilt; root.add(ring);
+        const pg = new THREE.Group(); const body = new THREE.Mesh(new THREE.SphereGeometry(0.16 + (i % 3) * 0.06, 32, 20), new THREE.MeshStandardMaterial({ color: 0x0c1f22, emissive: cols[i], emissiveIntensity: 0.6, metalness: 0.3, roughness: 0.5 })); pg.add(body); pg.add(glow(1.2, 0.55, cols[i])); root.add(pg);
+        const ph = i * 1.3, sp = 0.5 - i * 0.07;
+        tick.push((t) => { const a = ph + t * sp; pg.position.set(Math.cos(a) * r, Math.sin(a) * r * Math.sin(tilt), Math.sin(a) * r); const on = readSel && readSel() === i; const k = on ? 1.9 : 1; pg.scale.x += (k - pg.scale.x) * 0.1; pg.scale.y = pg.scale.z = pg.scale.x; ring.material.opacity += ((on ? 0.9 : 0.25) - ring.material.opacity) * 0.1; ring.material.color.setHex(on ? LIME : TEAL); });
+      }
+      const n = 500, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 5.2; pos.set([Math.cos(a) * r, (Math.random() - 0.5) * 0.3, Math.sin(a) * r], i * 3); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const dust = new THREE.Points(g, new THREE.PointsMaterial(Object.assign({ color: TEAL, size: 0.05, map: tex, opacity: 0.6 }, AB))); root.add(dust);
+      tick.push((t) => { dust.rotation.y = t * 0.05; root.rotation.y = Math.sin(t * 0.15) * 0.15; });
+    } else if (kind === 'stack') {
+      cam.position.set(6.2, 4.4, 6.2); cam.lookAt(0, 0.1, 0);
+      const labels = [LIME, TEAL, TEAL, TEAL];
+      const plates = [];
+      for (let i = 0; i < 4; i++) {
+        const y = 1.35 - i * 0.9; const g = new THREE.Group(); g.position.y = y; root.add(g);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 3.2), new THREE.MeshStandardMaterial({ color: 0x0a2427, metalness: 0.6, roughness: 0.35, transparent: true, opacity: 0.7, envMapIntensity: 0.8 })); g.add(box);
+        const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.2, 0.1, 3.2)), new THREE.LineBasicMaterial(Object.assign({ color: labels[i], opacity: i === 0 ? 1 : 0.65 }, AB))); g.add(e);
+        const gridL = new THREE.GridHelper(3.0, 10, labels[i], labels[i]); gridL.material.transparent = true; gridL.material.opacity = 0.18; gridL.position.y = 0.055; g.add(gridL);
+        plates.push(g);
+      }
+      [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.8, 6), new THREE.MeshBasicMaterial(Object.assign({ color: TEAL, opacity: 0.45 }, AB))); p.position.set(x, 0, z); root.add(p); });
+      const core = makeX(0.32, 0.08); core.position.y = 1.35 + 0.45; root.add(core);
+      const n = 160, pos = new Float32Array(n * 3), sp = []; for (let i = 0; i < n; i++) { pos.set([(Math.random() - 0.5) * 2.6, -1.4 + Math.random() * 3.2, (Math.random() - 0.5) * 2.6], i * 3); sp.push(0.3 + Math.random() * 0.6); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial(Object.assign({ color: LIME, size: 0.07, map: tex, opacity: 0.9 }, AB))); root.add(pts);
+      let lt = 0;
+      tick.push((t) => { const dt = Math.min(0.05, t - lt); lt = t; const p = g.attributes.position; for (let i = 0; i < n; i++) { let y = p.getY(i) + sp[i] * dt; if (y > 1.9) y = -1.4; p.setY(i, y); } p.needsUpdate = true; root.rotation.y = t * 0.18; plates.forEach((pl, i) => { pl.position.y = 1.35 - i * 0.9 + Math.sin(t * 1.2 + i) * 0.05; }); core.rotation.y = t; });
+    } else {
+      cam.position.set(0, 0.5, 7.4); cam.lookAt(0, 0, 0);
+      const dark = new THREE.MeshStandardMaterial({ color: 0x05191b, metalness: 0.85, roughness: 0.5, envMapIntensity: 0.45 });
+      const coin = new THREE.Group(); root.add(coin);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.22, 96, 1), dark); body.rotation.x = Math.PI / 2; coin.add(body);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.05, 12, 120), chrome); coin.add(rim);
+      [0.12, -0.12].forEach((z) => { const r = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.012, 6, 120), new THREE.MeshBasicMaterial({ color: LIME })); r.position.z = z; coin.add(r); });
+      const xf = makeX(0.5, 0.11); xf.position.z = 0.17; coin.add(xf);
+      const xb = makeX(0.5, 0.11); xb.position.z = -0.17; xb.rotation.y = Math.PI; coin.add(xb);
+      const orbit = new THREE.Group(); orbit.rotation.x = 1.2; root.add(orbit);
+      orbit.add(new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.006, 6, 200), new THREE.MeshBasicMaterial(Object.assign({ color: TEAL, opacity: 0.45 }, AB))));
+      const dots = []; for (let i = 0; i < 10; i++) { const d = glow(0.36, 0.95, i % 2 ? TEAL : LIME); orbit.add(d); dots.push(d); }
+      tick.push((t) => { coin.rotation.y = t * 0.7; coin.rotation.x = Math.sin(t * 0.4) * 0.18; dots.forEach((d, i) => { const a = i * Math.PI / 5 + t * 0.35; d.position.set(Math.cos(a) * 2.4, Math.sin(a) * 2.4, 0); }); });
+    }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let on = true, raf = 0; const t0 = performance.now();
+    const io = new IntersectionObserver((es) => { on = es[0].isIntersecting; }, { rootMargin: '120px' }); io.observe(cv);
+    const frame = (now) => {
+      const t = reduce ? 3 : (now - t0) / 1000;
+      const W = cv.clientWidth || 1, H = cv.clientHeight || 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+      tick.forEach((f) => f(t)); R.render(S, cam);
+    };
+    const loop = (now) => { raf = requestAnimationFrame(loop); if (on) frame(now); };
+    if (reduce) frame(performance.now()); else raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); R.dispose(); };
+  }
+  renderVals() {
+    const S = this.st(), D = this.XD, L = '#D7F25C';
+    const tab = (arr, key) => arr.map((x, i) => Object.assign({}, x, { sel: S[key] === i ? 'true' : 'false', bg: S[key] === i ? 'rgba(215,242,92,0.07)' : 'transparent', symCol: S[key] === i ? L : '#5E7472', mark: S[key] === i ? '●' : '○', pick: () => this.setState({ [key]: i }) }));
+    const vs = D.verts[S.sv], ls = D.layers[S.sl], vv = D.values[S.svl], rs = D.road[S.sr];
+    const extra = {
+      verts: tab(D.verts, 'sv'), vsel: vs, layers: tab(D.layers, 'sl'), lsel: ls,
+      values: D.values.map((x, i) => ({ name: x.name, sel: S.svl === i ? 'true' : 'false', bg: S.svl === i ? L : 'transparent', fg: S.svl === i ? '#08180a' : '#C9D6D4', bd: S.svl === i ? L : '#1F3B3E', pick: () => this.setState({ svl: i }) })),
+      vval: Object.assign({ k: '0' + (S.svl + 1) }, vv),
+      road: D.road.map((x, i) => ({ when: x.when, title: x.title, sel: S.sr === i ? 'true' : 'false', dot: i <= S.sr ? L : '#01080a', ring: i <= S.sr ? L : '#2E4A4D', glow: S.sr === i ? '0 0 0 7px rgba(215,242,92,0.18)' : 'none', wc: S.sr === i ? L : '#6F8583', tc: S.sr === i ? '#F2F7F6' : '#8FA5A3', pick: () => this.setState({ sr: i }) })),
+      rsel: Object.assign({ k: '0' + (S.sr + 1) }, rs),
+      roadPrev: () => this.setState({ sr: (S.sr + 6) % 7 }), roadNext: () => this.setState({ sr: (S.sr + 1) % 7 }),
+      faqs: D.faqs.map((x, i) => ({ q: x.q, a: x.a, isOpen: S.fq === i, open: S.fq === i ? 'true' : 'false', sign: S.fq === i ? '−' : '+', bd: S.fq === i ? L : '#2E4A4D', toggle: () => this.setState({ fq: S.fq === i ? -1 : i }) }))
+    };
+    const ph = this.st().phase, alt = this.st().alt;
+    const phases = this.PH.map((p, i) => ({
+      ...p,
+      op: ph === i ? 1 : 0,
+      tf: ph === i ? 'translateY(0)' : (i < ph ? 'translateY(-24px)' : 'translateY(24px)'),
+      navCol: ph === i ? '#D7F25C' : '#5E7472',
+      navW: ph === i ? '44px' : '16px',
+      go: () => this.goPhase(i)
+    }));
+    return Object.assign(extra, {
+      phases,
+      introOp: ph === -1 ? 1 : 0,
+      phaseLabel: ph === -1 ? '00 / 05' : (this.PH[ph].num + ' / 05'),
+      holdLabel: alt ? 'HOLD · RESTORE SPECTRUM' : 'HOLD · SHIFT SPECTRUM',
+      vaultCls: 'v-' + this.st().vault,
+      svgDisp: this.st().v3d ? 'none' : 'block',
+      wrapDisp: this.st().v3d ? 'none' : 'block',
+      v3dCls: this.st().v3d ? 'v3d-on' : '',
+      unlock: (e) => this.unlock(e),
+      hubTap: (e) => { const inp = document.querySelector('[data-key]'); if (inp && (inp.value || '').trim().length >= 5) this.unlock(e); else if (inp) inp.focus(); },
+      onKey: (e) => { if (e && e.key === 'Enter') this.unlock(e); },
+      socCls0: this.st().soc === 0 ? 'on' : '', soc0: () => this.setState({ soc: this.st().soc === 0 ? -1 : 0 }),
+      socCls1: this.st().soc === 1 ? 'on' : '', soc1: () => this.setState({ soc: this.st().soc === 1 ? -1 : 1 }),
+      socCls2: this.st().soc === 2 ? 'on' : '', soc2: () => this.setState({ soc: this.st().soc === 2 ? -1 : 2 }),
+      socCls3: this.st().soc === 3 ? 'on' : '', soc3: () => this.setState({ soc: this.st().soc === 3 ? -1 : 3 }),
+      socCls4: this.st().soc === 4 ? 'on' : '', soc4: () => this.setState({ soc: this.st().soc === 4 ? -1 : 4 }),
+      onKeyIn: (e) => { const v = (e && e.target && e.target.value) || ''; this.setState({ kl: Math.min(5, v.length) }); },
+      keyCells: [0, 1, 2, 3, 4].map((i) => { const kl = this.st().kl || 0, err = this.st().vault === 'error', on = i < kl, cur = i === kl; const C = err ? '255,107,90' : '215,242,92'; return { bd: on ? 'rgba(' + C + ',0.75)' : cur ? 'rgba(' + C + ',0.45)' : 'rgba(' + C + ',0.16)', bg: on ? 'rgba(' + C + ',0.1)' : 'rgba(255,255,255,0.015)', sh: on ? '0 0 12px rgba(' + C + ',0.35), inset 0 0 8px rgba(' + C + ',0.18)' : 'none', fg: 'rgb(' + C + ')', sc: on ? 1 : 0, dot: '', cur: cur ? 'v-cur-on' : '', ln: cur ? 'rgba(' + C + ',0.9)' : on ? 'transparent' : 'rgba(' + C + ',0.18)' }; }),
+      keyCount: String(this.st().kl || 0) + '/5',
+      keyCountCol: this.st().vault === 'error' ? '#FF8A7A' : (this.st().kl || 0) > 0 ? '#D7F25C' : '#4F6462',
+      keyGlow: this.st().vault === 'error' ? 'rgba(255,107,90,0.25)' : 'rgba(215,242,92,0.12)',
+      keyBorder: this.st().vault === 'error' ? '#FF6B5A' : 'rgba(215,242,92,0.6)',
+      msgCol: this.st().vault === 'error' ? '#FF8A7A' : '#E9FBA0',
+      vaultMsg: this.st().vault === 'error' ? 'ACCESS DENIED' : (this.st().vault === 'idle' ? '' : 'ACCESS GRANTED'),
+      ldOp: this.st().loaded ? 0 : 1,
+      blkOp: this.st().blk ? 1 : 0,
+      pct: this.st().pct || 0,
+      pctW: (this.st().pct || 0) + '%',
+      ldVis: this.st().loaded ? 'hidden' : 'visible',
+      ldHidden: this.st().loaded ? 'true' : 'false',
+      ldPe: this.st().loaded ? 'none' : 'auto'
+    });
+  }
+}
+</script>
+</body>
+</html>
