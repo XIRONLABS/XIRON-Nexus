@@ -27,7 +27,7 @@ export function createChain({ rpcUrls, send }) {
     throw new ApiError('RPC_UNAVAILABLE', 503, errs.join(' | '));
   }
   // Raw JSON-RPC for logs and blocks: avoids ethers' response formatting, which breaks on some BSC nodes.
-  const hex = (n) => (typeof n === 'number' || typeof n === 'bigint' ? toBeHex(n) : n);
+  const hex = (n) => (typeof n === 'number' || typeof n === 'bigint' ? '0x' + BigInt(n).toString(16) : n); // JSON-RPC quantities: no leading zeros
   async function rawLogs(f) {
     const out = await use((p) => p.send('eth_getLogs', [{ address: f.address, topics: f.topics, fromBlock: hex(f.fromBlock), toBlock: hex(f.toBlock) }]));
     if (!Array.isArray(out)) throw new ApiError('RPC_BAD_RESPONSE', 503, 'eth_getLogs returned ' + typeof out);
