@@ -1,0 +1,25 @@
+{
+  "name": "xiron-server",
+  "version": "1.0.0",
+  "description": "XIRON DAO + Treasury API (Supabase/PostgreSQL, BNB Smart Chain)",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node test/run.mjs && node test/static.mjs",
+    "find-deploy-block": "node scripts/find-deploy-block.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "test:e2e": "sh test/e2e.sh",
+    "test:safe": "npm i --no-save --legacy-peer-deps --ignore-scripts ganache@7.9.2 @safe-global/safe-contracts@1.4.1 && node test/safe-exec.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
