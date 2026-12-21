@@ -666,24 +666,29 @@ class Component extends DCLogic {
     const pc = P(0, -1.55), pr = P(1.0, -1.55);
     const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
     const srect = (a, b, W, H) => { a.getWorldPosition(v1).project(cam); const x1 = (v1.x + 1) / 2 * W, y1 = (1 - v1.y) / 2 * H; b.getWorldPosition(v1).project(cam); const x2 = (v1.x + 1) / 2 * W, y2 = (1 - v1.y) / 2 * H; return [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)]; };
-    for (let i = 0; i < 8; i++) {
-      const a = i / 8 * 6.283 + Math.PI / 8; const g = new THREE.Group(); g.rotation.z = a; wheel.add(g);
-      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.06, 0.95, 28), chrome); sp.rotation.z = Math.PI / 2; sp.position.x = 0.72; g.add(sp);
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 28), chrome); col.rotation.z = Math.PI / 2; col.position.x = 1.17; g.add(col);
-      const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 8, 24), chrome); grip.rotation.z = Math.PI / 2; grip.position.x = 1.36; g.add(grip);
-      g.children.forEach((m) => { m.castShadow = true; });
+    // forged handwheel: dished rim, five tapered spokes, machined hub with a recessed shadowed centre
+    const rimM = new THREE.MeshStandardMaterial({ color: lin(0xdfe4e6), metalness: 1, roughness: 0.17, map: rings, roughnessMap: ringsR, envMapIntensity: 1.25 });
+    const spokeM = new THREE.MeshStandardMaterial({ color: lin(0xcfd5d8), metalness: 1, roughness: 0.22, map: brushed, envMapIntensity: 1.15 });
+    const RIM = 1.2, RZ = -0.1, HUBR = 0.4;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(RIM, 0.085, 36, 200), rimM); rim.scale.z = 0.82; rim.position.z = RZ; rim.castShadow = true; rim.receiveShadow = true; wheel.add(rim);
+    const rimIn = new THREE.Mesh(new THREE.TorusGeometry(RIM - 0.07, 0.012, 10, 200), new THREE.MeshStandardMaterial({ color: lin(0x2a3134), metalness: 0.9, roughness: 0.45 })); rimIn.position.z = RZ + 0.02; wheel.add(rimIn);
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2 + Math.PI / 2; const g = new THREE.Group(); g.rotation.z = a; wheel.add(g);
+      const r0 = HUBR - 0.04, r1 = RIM - 0.05, z0 = 0.02, z1 = RZ, L = Math.hypot(r1 - r0, z1 - z0);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.092, L, 40, 1), spokeM); sp.scale.z = 0.78;
+      const arm = new THREE.Group(); arm.position.set((r0 + r1) / 2, 0, (z0 + z1) / 2); arm.rotation.y = Math.atan2(z0 - z1, r1 - r0); sp.rotation.z = Math.PI / 2; arm.add(sp); g.add(arm);
+      const boss = new THREE.Mesh(new THREE.SphereGeometry(0.085, 32, 20), rimM); boss.scale.set(1.25, 0.9, 0.8); boss.position.set(r1 + 0.01, 0, RZ); g.add(boss);
+      [sp, boss].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
     }
-    const hp = [[0, 0.16], [0.12, 0.155], [0.2, 0.14], [0.26, 0.11], [0.3, 0.08], [0.42, 0.06], [0.46, 0.03], [0.5, -0.04], [0.5, -0.12]].map(([r, z]) => new THREE.Vector2(r, z));
-    const hg = new THREE.LatheGeometry(hp.slice().reverse(), 96); hg.rotateX(Math.PI / 2); hg.computeVertexNormals();
-    const hub = new THREE.Mesh(hg, chrome); hub.castShadow = true; wheel.add(hub);
-    const X = new THREE.Group(); X.position.z = 0.165; X.scale.setScalar(0.8); X.visible = false;
-    const capD = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.21, 0.04, 96), new THREE.MeshStandardMaterial({ color: lin(0x3a4245), metalness: 0.9, roughness: 0.3, map: turned, envMapIntensity: 1.0 })); capD.rotation.x = Math.PI / 2; capD.position.z = 0.15; wheel.add(capD);
-    const capR = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.008, 12, 96), chrome); capR.position.z = 0.17; wheel.add(capR);
-    const markT = ctex(512, 512, (g) => { g.clearRect(0, 0, 512, 512); const P = [[50, 0], [61, 35], [98, 35], [68, 57], [79, 91], [50, 70], [21, 91], [32, 57], [2, 35], [39, 35]]; g.translate(256, 262); g.scale(3.3, 3.3); g.translate(-50, -50); g.beginPath(); P.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.shadowColor = 'rgba(215,242,92,0.95)'; g.shadowBlur = 14; const gr = g.createLinearGradient(0, 0, 0, 100); gr.addColorStop(0, '#F3FFB0'); gr.addColorStop(0.55, '#D7F25C'); gr.addColorStop(1, '#A9C92A'); g.fillStyle = gr; g.fill(); g.shadowBlur = 0; g.fill(); }, true);
-    const markP = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.33), new THREE.MeshBasicMaterial({ map: markT, transparent: true, toneMapped: false, depthWrite: false })); markP.position.set(0, 0.78, 0.44 + 0.172 * 0.8); markP.scale.setScalar(0.8); door.add(markP);
+    const hp = [[0.5, -0.16], [0.5, -0.06], [0.47, -0.01], [0.42, 0.03], [0.4, 0.035], [0.36, 0.06], [0.3, 0.09], [0.27, 0.125], [0.255, 0.14], [0.235, 0.14], [0.215, 0.12], [0.19, 0.095], [0.14, 0.085], [0, 0.082]].map(([r, z]) => new THREE.Vector2(r, z));
+    const hg = new THREE.LatheGeometry(hp, 128); hg.rotateX(Math.PI / 2); hg.computeVertexNormals();
+    const hub = new THREE.Mesh(hg, steel); hub.castShadow = true; hub.receiveShadow = true; wheel.add(hub);
+    const aoT = ctex(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(0,0,0,0.1)'); r.addColorStop(0.55, 'rgba(0,0,0,0.32)'); r.addColorStop(0.85, 'rgba(0,0,0,0.7)'); r.addColorStop(1, 'rgba(0,0,0,0.85)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+    const ao = new THREE.Mesh(new THREE.CircleGeometry(0.19, 96), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, toneMapped: false })); ao.position.z = 0.0835; wheel.add(ao);
+    const contact = new THREE.Mesh(new THREE.CircleGeometry(1.75, 96), new THREE.MeshBasicMaterial({ map: (() => { const t = ctex(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(0,0,0,0.42)'); r.addColorStop(0.45, 'rgba(0,0,0,0.22)'); r.addColorStop(0.72, 'rgba(0,0,0,0.3)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); }); return t; })(), transparent: true, depthWrite: false, toneMapped: false }));
+    contact.position.set(0.05, 0.74, 0.3); door.add(contact);
+    const markP = new THREE.Object3D(); markP.position.set(0, 0.78, 0.44 + 0.172 * 0.8); door.add(markP);
 
-    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const arm = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), chrome); arm.scale.set(0.035, 0.13, 0.025); arm.position.set(Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0); arm.rotation.z = a - Math.PI / 2; X.add(arm); }
-    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), limeM); core.rotation.z = Math.PI / 4; X.add(core); X.add(glow(0.3, 0.5, 0xD7F25C));
     // pointer
     let mx = 0, my = 0, tx = 0, ty = 0;
     const onMove = (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; };
@@ -714,7 +719,7 @@ class Component extends DCLogic {
       const dr = reduce ? 0 : 1; const cy0 = -0.1 + (CY + 0.1) * Math.min(1, walkK * 4); const tpc = Math.min(1, Math.max(0, -(d + 0.3) / CL)), roll = io(tpc) * Math.PI * 2; cam.up.set(Math.sin(roll), Math.cos(roll), 0); if (o > 0) { cam.setViewOffset(W, H, 0, topPx0 * (1 - Math.min(1, walkK * 8)), W, H); cam.updateProjectionMatrix(); } cam.position.set(0, cy0, d); cam.lookAt(0, cy0, d - 10);
       const fl = t < 1.2 ? (t < 0.25 ? 0 : (Math.sin(t * 47) > -0.2 ? 1 : 0.25)) : 1; spot.intensity = 10 * (reduce ? 1 : fl) * (1 + Math.sin(t * 3.1) * 0.015); beam.material.opacity = 0.035 * (reduce ? 1 : fl);
       if (!reduce) { const p = dgeo.attributes.position; for (let i = 0; i < DN; i++) { let y = p.getY(i) - dsp[i] * 0.004; if (y < -2.5) y = 6.5; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t * 0.6 + i) * 0.0008); } p.needsUpdate = true; }
-      const dt = Math.min(0.05, t - lastT); lastT = t; if (o < 0 && !reduce) { spinA += 0.22 * dt; } wheel.rotation.z = spinA - wheelK * Math.PI * 1.5;
+      const dt = Math.min(0.05, t - lastT); lastT = t;  wheel.rotation.z = spinA - wheelK * Math.PI * 1.5;
       hinge.rotation.y = -doorK * 1.75; hinge.position.z = 0.12 + popK * 0.06;
       const lightK = Math.max(doorK, 0);
       tunnel.visible = false; const endK = Math.max(0, (fk - 0.72) / 0.28); const camZ = d - tunnel.position.z;
