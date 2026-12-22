@@ -2,10 +2,11 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname } from 'node:path';
 import { isAddress, getAddress, formatUnits } from 'ethers';
-import { ApiError, fail, lower, CHAIN_ID } from './config.mjs';
+import { ApiError, fail, lower, CHAIN_ID, ASSETS } from './config.mjs';
 import { DAO_CATEGORIES } from './eip712.mjs';
+import { ERC20 } from './chain.mjs';
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
 
 export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState, deployInfo = {}, log = console }) {
@@ -34,6 +35,15 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
     };
   }
 
+  // Wallet balances read through the server's RPC (cached 15 s per address) so phones are not at the mercy of public RPC limits.
+  const balCache = new Map(); const USDT_BSC = getAddress(ASSETS.USDT.address);
+  async function balances(addr) {
+    const a = getAddress(addr), hit = balCache.get(a); if (hit && Date.now() - hit.t < 15000) return hit.v;
+    const [bnb, usdt, xiron] = await Promise.all([chain.balance(a), chain.call(USDT_BSC, ERC20, 'balanceOf', [a]), tokenState.exact ? chain.call(cfg.token, ERC20, 'balanceOf', [a]) : Promise.resolve(null)]);
+    const v = { address: a, bnb: bnb.toString(), usdt: usdt.toString(), xiron: xiron == null ? null : xiron.toString(), at: new Date().toISOString() };
+    if (balCache.size > 500) balCache.delete(balCache.keys().next().value); balCache.set(a, { t: Date.now(), v }); return v;
+  }
+
   async function route(req, res, url) {
     const p = url.pathname, m = req.method, q = url.searchParams;
     let x;
@@ -45,6 +55,7 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
         treasury: { safe: cfg.safe, safeServiceConfigured: !!cfg.safeApiKey, requireDao: cfg.requireDaoForTreasury }, purchase: cfg.purchase, funds: cfg.funds || null, buyback: cfg.buyback || null };
     }
     if (m === 'GET' && (x = p.match(/^\/api\/history\/(0x[0-9a-fA-F]{40})$/))) return history(x[1], q.get('before'));
+    if (m === 'GET' && (x = p.match(/^\/api\/balances\/(0x[0-9a-fA-F]{40})$/))) return balances(x[1]);
     if (m === 'GET' && p === '/api/dao/proposals') return { proposals: await dao.list({ state: q.get('state') || 'all', category: q.get('category') || undefined }) };
     if (m === 'GET' && p === '/api/dao/snapshot') return dao.snapshotSuggestion();
     if (m === 'GET' && (x = p.match(/^\/api\/dao\/proposals\/(0x[0-9a-fA-F]{64})$/))) return dao.get(x[1], q.get('voter'));

@@ -120,6 +120,7 @@ let res = await fetch(base + '/api/config'); let j = await res.json(); assert.eq
 res = await fetch(base + '/api/config', { headers: { Origin: 'https://evil.example' } }); assert.equal(res.status, 403); ok('requests from origins not in CORS_ORIGINS are refused');
 res = await fetch(base + '/api/config', { headers: { Origin: 'https://www.xiron.io' } }); assert.equal(res.headers.get('access-control-allow-origin'), 'https://www.xiron.io'); ok('allowed origin gets CORS headers');
 res = await fetch(base + '/api/history/' + alice.address); j = await res.json(); assert.equal(j.rows.length, 2); assert.equal(j.rows[0].direction, 'out'); ok('GET /api/history/:address from the index');
+res = await fetch(base + '/api/balances/' + alice.address); j = await res.json(); assert.equal(res.status, 200); assert.ok(BigInt(j.bnb) > 0n && j.usdt !== undefined && j.xiron !== undefined && j.address === alice.address); const res2 = await fetch(base + '/api/balances/0x1234'); assert.equal(res2.status, 404); ok('GET /api/balances/:address reads BNB, USDT and XIRON through the server (cached), and rejects a malformed address');
 res = await fetch(base + '/api/dao/proposals'); j = await res.json(); assert.equal(j.proposals.length, 4); ok('GET /api/dao/proposals');
 res = await fetch(base + '/api/health'); j = await res.json(); assert.equal(j.indexer.lastBlock, HEAD - 15); assert.equal(j.deployTx, txh(0)); ok('GET /api/health reports indexer progress, lag and the deployment tx');
 const b3 = await ballot(alice, 'for', p2.id);
