@@ -156,3 +156,5 @@ do $$ begin
 end $$;
 
 commit;
+
+create index if not exists treasury_links_dao_proposal_idx on public.treasury_links (dao_proposal_id);

@@ -143,6 +143,12 @@ ok('proposals with a snapshot after the fork are flagged: voting stops, result m
 setFork(1390, 'branch-c'); await new Promise((r) => setTimeout(r, 400)); const rc = await app.indexer.recheck(); assert.equal(rc.ok, true);
 setFork(1260, 'branch-d'); await new Promise((r) => setTimeout(r, 400)); const rc2 = await app.indexer.recheck(); assert.equal(rc2.ok, false); await app.indexer.catchUp(); assert.equal(await balanceAt(db, stranger.address, 1350), E(400_000));
 ok('periodic deep re-check of stored block hashes finds an older reorg and re-indexes');
+{ const st0 = await app.indexer.state(); for (let k = 1; k <= 30; k++) await db.query('insert into public.xiron_index_blocks (number, hash) values ($1, $2) on conflict do nothing', [Number(st0.last_block) - 40 - k, '0x' + String(k).padStart(64, '0')]);
+  const before = (await db.query('select count(*)::int as n from public.xiron_index_blocks')).rows[0].n; const txb = (await db.query('select count(distinct block_number)::int as n from public.xiron_transfers')).rows[0].n;
+  const pr = await app.indexer.prune(10); const after = (await db.query('select count(*)::int as n from public.xiron_index_blocks')).rows[0].n;
+  const kept = (await db.query('select count(*)::int as n from public.xiron_transfers t where not exists (select 1 from public.xiron_index_blocks b where b.number = t.block_number)')).rows[0].n;
+  assert.ok(pr.pruned > 0 && after < before && after >= txb && kept === 0); const st = await app.indexer.status(); assert.ok(st.lastBlock > 0);
+  ok('pruning drops old block hashes but keeps every block that holds a transfer, and the indexer keeps going'); }
 app.server.close(); app.indexer.stop(); await db.close();
 console.log(`\n${results.length} checks passed`);
 import('node:fs').then((fs) => fs.writeFileSync(new URL('../TEST_RESULTS.txt', import.meta.url), `XIRON server tests — ${new Date().toISOString()}\nEngine: PostgreSQL (PGlite) with supabase/schema.sql · mock BNB Smart Chain JSON-RPC · mock Safe Queue Service + Transaction Service\nThese are simulated-environment results. No real chain, Supabase project or Safe was used.\n\n` + results.map((r) => r.join('  ')).join('\n') + `\n\n${results.length} checks passed\n`));

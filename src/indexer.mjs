@@ -75,9 +75,19 @@ export function createIndexer({ db, chain, cfg, log = console }) {
   // Deep check: re-read every stored block hash in the recent window (default 3000 blocks).
   async function recheck(window = 3000) {
     const s = await state(); if (!s || !s.last_block_hash) return { ok: true };
-    const rows = (await db.query('select number::text as number, hash from public.xiron_index_blocks where number > $1 order by number desc', [Number(s.last_block) - window])).rows;
+    // RPC-light: every block holding XIRON transfers, plus every 10th stored checkpoint (newest first). BSC finalises in a few blocks,
+    // so a sparse checkpoint chain still catches any deeper reorganisation while cutting block reads about tenfold.
+    const all = (await db.query('select b.number::text as number, b.hash, exists (select 1 from public.xiron_transfers t where t.block_number = b.number) as tx from public.xiron_index_blocks b where number > $1 order by number desc', [Number(s.last_block) - window])).rows;
+    const rows = all.filter((r, i) => r.tx || i % 10 === 0);
     for (const r of rows) { const b = await chain.block(Number(r.number)); if (!b || lower(b.hash) !== lower(r.hash)) { await db.query('update public.xiron_index_state set last_block_hash = $1 where id = 1', ['0x' + '0'.repeat(64)]); await verifyTip(await state()); return { ok: false, at: Number(r.number) }; } }
     return { ok: true, checked: rows.length };
+  }
+
+  // Keep the block-hash table small: drop old hashes, except blocks that hold transfers and the deploy block.
+  async function prune(keep = 20000) {
+    const s = await state(); if (!s) return { pruned: 0 };
+    const r = await db.query('delete from public.xiron_index_blocks b where number < $1 and number <> $2 and not exists (select 1 from public.xiron_transfers t where t.block_number = b.number)', [Number(s.last_block) - keep, Number(s.deploy_block)]);
+    return { pruned: r.rowCount || 0 };
   }
 
   async function catchUp(maxSteps = 100000) { for (let i = 0; i < maxSteps; i++) { const r = await step(); if (r.done) return r; } return { done: false }; }
@@ -85,12 +95,12 @@ export function createIndexer({ db, chain, cfg, log = console }) {
   function start(intervalMs = 6000) {
     const tick = async () => {
       if (running) return; running = true;
-      try { await catchUp(2000); lastError = null; if (Date.now() - lastRecheck > 600000) { lastRecheck = Date.now(); await recheck(); } } catch (e) { lastError = String(e.message || e.shortMessage || e).slice(0, 600); log.error('[indexer]', lastError); }
+      try { await catchUp(2000); lastError = null; if (Date.now() - lastRecheck > 600000) { lastRecheck = Date.now(); await recheck(); await prune(); } } catch (e) { lastError = String(e.message || e.shortMessage || e).slice(0, 600); log.error('[indexer]', lastError); }
       finally { lastRunAt = new Date().toISOString(); running = false; timer = setTimeout(tick, intervalMs); }
     };
     tick();
   }
-  return { init, step, catchUp, recheck, verifyTip, start, stop: () => clearTimeout(timer), state, status: async () => { const s = await state(); return { lastBlock: s ? Number(s.last_block) : null, deployBlock: s ? Number(s.deploy_block) : null, head: lastHead, lag: s && lastHead ? Math.max(0, lastHead - Number(s.last_block)) : null, reorgs: s ? s.reorgs : 0, lastReorgAt: s && s.last_reorg_at ? new Date(s.last_reorg_at).toISOString() : null, lastRunAt, lastError, chunk, cap }; } };
+  return { init, step, catchUp, recheck, prune, verifyTip, start, stop: () => clearTimeout(timer), state, status: async () => { const s = await state(); return { lastBlock: s ? Number(s.last_block) : null, deployBlock: s ? Number(s.deploy_block) : null, head: lastHead, lag: s && lastHead ? Math.max(0, lastHead - Number(s.last_block)) : null, reorgs: s ? s.reorgs : 0, lastReorgAt: s && s.last_reorg_at ? new Date(s.last_reorg_at).toISOString() : null, lastRunAt, lastError, chunk, cap }; } };
 }
 
 // XIRON balance of an address at the end of a block, from the index.
