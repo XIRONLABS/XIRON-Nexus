@@ -22,6 +22,8 @@ export function loadConfig(env = process.env) {
   const cfg = {
     port: Number(env.PORT || 8787),
     host: env.HOST || '0.0.0.0',
+    funds: (() => { if (!env.FUNDS_CONFIG) return null; try { const f = JSON.parse(env.FUNDS_CONFIG); return f && typeof f === 'object' && !Array.isArray(f) ? f : null; } catch { return null; } })(),
+    buyback: (() => { if (!env.BUYBACK_CONFIG) return null; try { const b = JSON.parse(env.BUYBACK_CONFIG); return b && typeof b === 'object' && !Array.isArray(b) ? b : null; } catch { return null; } })(),
     purchase: (() => { if (!env.PURCHASE_CONFIG) return null; try { const p = JSON.parse(env.PURCHASE_CONFIG); return p && p.address ? p : null; } catch { return null; } })(),
     indexIntervalMs: Math.max(3000, Number(env.INDEX_INTERVAL_MS || 15000)),
     injectApi: String(env.APP_INJECT_API ?? 'true') !== 'false',
