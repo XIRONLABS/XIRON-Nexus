@@ -44,6 +44,20 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
     if (balCache.size > 500) balCache.delete(balCache.keys().next().value); balCache.set(a, { t: Date.now(), v }); return v;
   }
 
+  let statsCache = null;
+  // Public token statistics rebuilt from indexed Transfer events (real on-chain data only).
+  async function tokenStats() {
+    if (statsCache && Date.now() - statsCache.t < 30000) return statsCache.v;
+    const zero = '0x0000000000000000000000000000000000000000';
+    const bal = (await db.query(`with m as (select to_addr as a, amount as v from public.xiron_transfers union all select from_addr as a, -amount as v from public.xiron_transfers) select a, sum(v)::text as bal from m where a <> $1 group by a having sum(v) > 0 order by sum(v) desc`, [zero])).rows;
+    const agg = (await db.query('select count(*)::int as n, max(block_time) as last, min(block_time) as first, count(distinct from_addr)::int as senders from public.xiron_transfers')).rows[0];
+    const d24 = (await db.query("select count(*)::int as n, coalesce(sum(amount),0)::text as vol from public.xiron_transfers where block_time > now() - interval '24 hours'")).rows[0];
+    const recent = (await db.query('select tx_hash, block_number::text as block_number, block_time, from_addr, to_addr, amount::text as amount from public.xiron_transfers order by block_number desc, log_index desc limit 10')).rows.map((r) => ({ tx: r.tx_hash, block: Number(r.block_number), time: r.block_time, from: getAddress(r.from_addr), to: getAddress(r.to_addr), amount: r.amount }));
+    const st = await indexer.state().catch(() => null);
+    const v = { recent, holders: bal.length, transfers: agg.n, firstTransferAt: agg.first, lastTransferAt: agg.last, transfers24h: d24.n, volume24h: d24.vol, top: bal.slice(0, 10).map((r) => ({ address: getAddress(r.a), balance: r.bal })), indexedBlock: st ? Number(st.last_block) : null, at: new Date().toISOString() };
+    statsCache = { t: Date.now(), v }; return v;
+  }
+
   async function route(req, res, url) {
     const p = url.pathname, m = req.method, q = url.searchParams;
     let x;
@@ -55,6 +69,7 @@ export function createHttp({ cfg, db, chain, indexer, dao, treasury, tokenState,
         treasury: { safe: cfg.safe, safeServiceConfigured: !!cfg.safeApiKey, requireDao: cfg.requireDaoForTreasury }, purchase: cfg.purchase, funds: cfg.funds || null, buyback: cfg.buyback || null };
     }
     if (m === 'GET' && (x = p.match(/^\/api\/history\/(0x[0-9a-fA-F]{40})$/))) return history(x[1], q.get('before'));
+    if (m === 'GET' && p === '/api/token/stats') return tokenStats();
     if (m === 'GET' && (x = p.match(/^\/api\/balances\/(0x[0-9a-fA-F]{40})$/))) return balances(x[1]);
     if (m === 'GET' && p === '/api/dao/proposals') return { proposals: await dao.list({ state: q.get('state') || 'all', category: q.get('category') || undefined }) };
     if (m === 'GET' && p === '/api/dao/snapshot') return dao.snapshotSuggestion();
